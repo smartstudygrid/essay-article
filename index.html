@@ -1,0 +1,3648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGCSE ESL Grade 10: Essay vs. Article Writing Toolkit</title>
+  <!-- Standard Google Fonts with clean system font fallbacks for 100% offline reliability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE STYLES (100% OFFLINE-SAFE SINGLE FILE)
+       ===================================================================== */
+    :root {
+      --font-scale: 1;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+
+      /* Color-Coding System */
+      --essay: #1e40af;
+      --essay-dark: #1e3a8a;
+      --essay-light: #eff6ff;
+      --essay-border: #bfdbfe;
+
+      --article: #c2410c;
+      --article-dark: #9a3412;
+      --article-light: #fff7ed;
+      --article-border: #fed7aa;
+
+      --original: #047857;
+      --original-light: #ecfdf5;
+      --original-border: #a7f3d0;
+
+      --cohesion: #6d28d9;
+      --cohesion-light: #f5f3ff;
+      --cohesion-border: #ddd6fe;
+
+      --hook: #be123c;
+      --hook-light: #fff1f2;
+      --hook-border: #fecdd3;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =====================================================================
+       2. STICKY TOP HEADER, TABS & PERSISTENT COLOR LEGEND
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--essay), var(--article));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .font-scaler {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .font-scaler button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      transition: background 0.15s;
+    }
+
+    .font-scaler button:hover {
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .font-scale-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      padding: 0 6px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-tab {
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #475569;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .nav-tab.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+
+    .nav-tab.sheet-tab-highlight:not(.active) {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    /* Color Legend Bar */
+    .color-legend-bar {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-soft);
+      padding: 7px 0;
+    }
+
+    .color-legend-bar.hidden {
+      display: none;
+    }
+
+    .legend-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .legend-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pill-essay { background: var(--essay-light); color: var(--essay); border-color: var(--essay-border); }
+    .pill-essay .pill-dot { background: var(--essay); }
+
+    .pill-article { background: var(--article-light); color: var(--article); border-color: var(--article-border); }
+    .pill-article .pill-dot { background: var(--article); }
+
+    .pill-original { background: var(--original-light); color: var(--original); border-color: var(--original-border); }
+    .pill-original .pill-dot { background: var(--original); }
+
+    .pill-cohesion { background: var(--cohesion-light); color: var(--cohesion); border-color: var(--cohesion-border); }
+    .pill-cohesion .pill-dot { background: var(--cohesion); }
+
+    .pill-hook { background: var(--hook-light); color: var(--hook); border-color: var(--hook-border); }
+    .pill-hook .pill-dot { background: var(--hook); }
+
+    /* =====================================================================
+       3. MAIN WORKSPACE & ZERO-CLIPPING LAYOUT
+       ===================================================================== */
+    main.workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 16px 140px 16px; /* Generous bottom padding so nothing is EVER cut off by bottom bar */
+      font-size: calc(1rem * var(--font-scale));
+      overflow: visible; /* Prevent any vertical clipping */
+    }
+
+    .module-section {
+      display: none;
+      overflow: visible;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .module-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stack-lg > * + * { margin-top: 24px; }
+    .stack-md > * + * { margin-top: 16px; }
+    .stack-sm > * + * { margin-top: 10px; }
+
+    /* Grid Utilities */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Card Styles */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-essay {
+      background: #f5f9ff;
+      border: 2px solid var(--essay-border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .card-article {
+      background: #fffaf5;
+      border: 2px solid var(--article-border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .card-original {
+      background: var(--original-light);
+      border: 2px solid var(--original-border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.85em;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero-banner p {
+      color: #cbd5e1;
+      margin: 0;
+      max-width: 780px;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .metric-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .callout-rule {
+      background: var(--hook-light);
+      border-left: 5px solid var(--hook);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-essay { background: var(--essay); color: #ffffff; }
+    .badge-article { background: var(--article); color: #ffffff; }
+    .badge-original { background: var(--original); color: #ffffff; }
+    .badge-taskcode {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1.5px solid #eab308;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cohesion);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.6em;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    /* =====================================================================
+       4. TAB 2: COMPARISON TABLE & SIDE-BY-SIDE EXAMPLES
+       ===================================================================== */
+    .comp-table-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .comp-header {
+      display: grid;
+      grid-template-columns: 22% 36% 36% 6%;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 20px;
+    }
+
+    .comp-row-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-top: 1px solid var(--border-soft);
+      background: #ffffff;
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: 22% 36% 36% 6%;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9em;
+      transition: background 0.15s;
+    }
+
+    .comp-row-btn:hover {
+      background: #f8fafc;
+    }
+
+    .comp-detail {
+      display: none;
+      background: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
+      padding: 14px 20px;
+    }
+
+    .comp-detail.open {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .comp-header { display: none; }
+      .comp-row-btn {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    /* =====================================================================
+       5. CAMBRIDGE EXAM PAPER STYLING & SPEECH BUBBLES
+       ===================================================================== */
+    .exam-paper-box {
+      background: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 18px;
+      display: flex;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      overflow: visible;
+    }
+
+    .cambridge-margin-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      background: #f8fafc;
+      border-right: 1.5px solid #cbd5e1;
+      border-top-left-radius: 16px;
+      border-bottom-left-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .cambridge-margin-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .exam-paper-body {
+      padding: 24px 28px;
+      flex: 1;
+      font-family: var(--font-serif);
+      color: #0f172a;
+    }
+
+    .exam-paper-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid #cbd5e1;
+      font-family: var(--font-sans);
+    }
+
+    .bubbles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 28px;
+      margin: 18px 0 22px 0;
+      font-family: var(--font-sans);
+    }
+
+    @media (max-width: 640px) {
+      .bubbles-grid { grid-template-columns: 1fr; gap: 16px; }
+      .cambridge-margin-strip { display: none; }
+      .exam-paper-body { padding: 18px; }
+    }
+
+    .cambridge-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 1.75px solid #1e293b;
+      border-radius: 9999px;
+      padding: 12px 22px;
+      text-align: center;
+      font-size: 0.92em;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    .cambridge-bubble.tail-left::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 22%;
+      width: 13px;
+      height: 13px;
+      background: #ffffff;
+      border-right: 1.75px solid #1e293b;
+      border-bottom: 1.75px solid #1e293b;
+      transform: rotate(50deg) skewX(18deg);
+    }
+
+    .cambridge-bubble.tail-right::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      right: 22%;
+      width: 13px;
+      height: 13px;
+      background: #ffffff;
+      border-left: 1.75px solid #1e293b;
+      border-bottom: 1.75px solid #1e293b;
+      transform: rotate(-50deg) skewX(-18deg);
+    }
+
+    /* =====================================================================
+       6. INTERACTIVE MODEL HIGHLIGHTING (TAB 3)
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active-ring {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0f172a;
+    }
+
+    .model-text-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 22px 24px;
+      line-height: 1.9;
+      font-size: 0.98em;
+    }
+
+    .hl {
+      padding: 2px 5px;
+      border-radius: 6px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .hl-active.hl-hook { background: var(--hook-light); color: #9f1239; border-bottom-color: var(--hook); font-weight: 600; }
+    .hl-active.hl-original { background: var(--original-light); color: #065f46; border-bottom-color: var(--original); font-weight: 600; }
+    .hl-active.hl-cohesion { background: var(--cohesion-light); color: #5b21b6; border-bottom-color: var(--cohesion); font-weight: 700; }
+    .hl-active.hl-essay { background: var(--essay-light); color: #1e3a8a; border-bottom-color: var(--essay); font-weight: 600; }
+    .hl-active.hl-article { background: var(--article-light); color: #9a3412; border-bottom-color: var(--article); font-weight: 600; }
+
+    .hl-dim {
+      background: transparent !important;
+      border-bottom-color: transparent !important;
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    /* =====================================================================
+       7. TAB 4 & 5: PRACTICE LAB & TOOLKIT
+       ===================================================================== */
+    .transformer-card {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 2px solid var(--article-border);
+      background: var(--article-light);
+      transition: all 0.2s;
+    }
+
+    .transformer-card.essay-mode {
+      border-color: var(--essay-border);
+      background: var(--essay-light);
+    }
+
+    .quiz-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--original), #10b981);
+      border-radius: 9999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Official Cambridge Marking Criteria Rubric Table (Tab 5) */
+    .rubric-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+      background: #ffffff;
+    }
+
+    .rubric-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rubric-table td {
+      padding: 14px 16px;
+      vertical-align: top;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .rubric-band-cell {
+      width: 110px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05em;
+      white-space: nowrap;
+    }
+
+    .rubric-band-56 {
+      background: #ecfdf5;
+    }
+    .rubric-band-56 .rubric-band-cell {
+      color: #047857;
+      border-left: 5px solid #047857;
+    }
+
+    .rubric-band-34 {
+      background: #eff6ff;
+    }
+    .rubric-band-34 .rubric-band-cell {
+      color: #1e40af;
+      border-left: 5px solid #1e40af;
+    }
+
+    .rubric-band-12 {
+      background: #fffbeb;
+    }
+    .rubric-band-12 .rubric-band-cell {
+      color: #b45309;
+      border-left: 5px solid #d97706;
+    }
+
+    .rubric-band-0 {
+      background: #f1f5f9;
+    }
+    .rubric-band-0 .rubric-band-cell {
+      color: #475569;
+      border-left: 5px solid #64748b;
+    }
+
+    .rubric-subhead {
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .rubric-list {
+      margin: 0 0 10px 0;
+      padding-left: 18px;
+      color: #1e293b;
+    }
+
+    .rubric-list:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       8. TAB 6: TEACHER PLANNING GUIDES (ZERO CLIPPING)
+       ===================================================================== */
+    .task-wrapper {
+      margin-bottom: 32px;
+      overflow: visible;
+    }
+
+    .guide-toggle-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      transition: background 0.15s;
+    }
+
+    .teacher-guide-box {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .teacher-guide-box.open {
+      display: block;
+    }
+
+    /* =====================================================================
+       8B. TASK TOOLBAR, INDEPENDENT 30-MINUTE TIMER & FULL SCREEN OVERLAY
+       ===================================================================== */
+    .task-card-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-bottom: none;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding: 10px 16px;
+    }
+
+    .task-wrapper .exam-paper-box.has-toolbar {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .task-wrapper .exam-paper-box.has-toolbar .cambridge-margin-strip {
+      border-top-left-radius: 0;
+    }
+
+    .timer-widget {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .timer-display-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      min-width: 112px;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .timer-display-pill.timer-warn {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .timer-display-pill.timer-urgent {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    .timer-timesup-badge {
+      display: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      animation: pulseUrgent 1s infinite;
+    }
+
+    .timer-timesup-badge.visible {
+      display: inline-block;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .timer-btn-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .timer-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .timer-btn.btn-start {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .timer-btn.btn-start:hover {
+      background: #115e59;
+    }
+
+    .timer-btn.btn-pause {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .timer-btn.btn-pause:hover {
+      background: #b45309;
+    }
+
+    .timer-progress-track {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: #0284c7;
+      transition: width 0.4s linear, background-color 0.25s ease;
+    }
+
+    .timer-progress-fill.timer-warn {
+      background: #f59e0b;
+    }
+
+    .timer-progress-fill.timer-urgent {
+      background: #ef4444;
+    }
+
+    .btn-fullscreen {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #0f172a;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-fullscreen:hover {
+      background: #1e293b;
+    }
+
+    /* Full Screen Classroom Projector Overlay */
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #f8fafc;
+      overflow-y: auto;
+      padding: 20px 24px 48px 24px;
+    }
+
+    .fullscreen-overlay.open {
+      display: block;
+    }
+
+    .fullscreen-topbar {
+      max-width: 1120px;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .fullscreen-content {
+      max-width: 1120px;
+      margin: 0 auto;
+      font-size: 1.24rem;
+      line-height: 1.65;
+    }
+
+    .fullscreen-content .exam-paper-box {
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    .fullscreen-content .cambridge-bubble {
+      font-size: 1.05em;
+      padding: 16px 26px;
+    }
+
+    .btn-exit-fs {
+      background: #be123c;
+      color: #ffffff;
+      border: 1.5px solid #be123c;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-exit-fs:hover {
+      background: #9f1239;
+    }
+
+    /* =====================================================================
+       9. TAB 7: DEDICATED A4 STUDENT WRITING SHEET
+       ===================================================================== */
+    .writing-sheet-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .a4-sheet {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 14mm 14mm 10mm 14mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+      font-family: var(--font-sans);
+    }
+
+    @media (max-width: 680px) {
+      .a4-sheet {
+        padding: 16px;
+      }
+    }
+
+    .sheet-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-meta-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px 16px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-meta-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .sheet-meta-grid, .sheet-meta-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #334155;
+    }
+
+    .sheet-input {
+      width: 100%;
+      border: 1.25px solid #94a3b8;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      font-family: var(--font-sans);
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .sheet-input:focus {
+      border-color: var(--essay);
+      background: #ffffff;
+    }
+
+    .task-code-box {
+      background: #fefce8;
+      border: 2px solid #ca8a04;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .task-code-box .sheet-input {
+      background: #ffffff;
+      border-color: #eab308;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .text-type-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .checkbox-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checkbox-option input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0f172a;
+    }
+
+    /* Generous Pen-Friendly Ruled Writing Lines (18 lines x 36px / 9.5mm) */
+    .writing-lines-container {
+      margin: 6px 0 14px 0;
+    }
+
+    .pen-line {
+      height: 36px; /* Generous spacing for Grade 10 pen handwriting */
+      border-bottom: 1px solid #94a3b8;
+      width: 100%;
+    }
+
+    /* Teacher Assessment Box */
+    .teacher-assessment-box {
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+
+    .assessment-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .marks-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .mark-blank {
+      display: inline-block;
+      width: 34px;
+      border-bottom: 1.5px solid #0f172a;
+      margin: 0 3px;
+    }
+
+    .comment-line {
+      height: 32px;
+      border-bottom: 1px dashed #94a3b8;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       10. PERSISTENT ATTRIBUTION FOOTER & STICKY PRESENTER BAR
+       ===================================================================== */
+    .attribution-footer {
+      margin-top: 32px;
+      padding: 14px 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .print-page-footer {
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      font-family: var(--font-sans);
+    }
+
+    .presenter-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      padding: 8px 16px;
+    }
+
+    .presenter-bar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 74px;
+      right: 20px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    /* =====================================================================
+       10B. POLISH LAYER — navy / gold / cream chrome.
+       Essay-blue and Article-orange stay as the semantic colour code.
+       Structure, IDs and behaviour are untouched; this block only restyles.
+       ===================================================================== */
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #14335c;
+      --gold: #c9a227;
+      --gold-soft: #f3e6b3;
+      --gold-deep: #8a6a0d;
+      --cream: #fbf7ee;
+      --cream-2: #f3ecdb;
+      --line-warm: #ddd3b8;
+
+      --font-display: 'Instrument Serif', 'Merriweather', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --bg-page: var(--cream);
+      --text-main: var(--navy);
+      --text-muted: #526079;
+      --border-soft: #e7dfca;
+
+      --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05), 0 2px 8px rgba(11, 31, 58, 0.04);
+      --shadow-md: 0 2px 4px rgba(11, 31, 58, 0.05), 0 12px 28px rgba(11, 31, 58, 0.09);
+    }
+
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+    body {
+      background: linear-gradient(180deg, #fbf7ee 0%, #f5eedd 100%) fixed;
+      letter-spacing: 0.003em;
+    }
+
+    /* ---------- Header ---------- */
+    .top-header {
+      background: var(--navy);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.18);
+      backdrop-filter: none;
+    }
+    .header-top-row { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 0; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(145deg, #e9cf6b, var(--gold));
+      color: var(--navy);
+      font-family: var(--font-display); font-weight: 400; font-size: 1.35rem;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .brand-title {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 1.5rem; letter-spacing: 0.005em; color: #ffffff;
+    }
+    .brand-subtitle { color: #b7c3d9; font-size: 0.78rem; }
+
+    .font-scaler { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+    .font-scaler button { color: #e6ecf7; }
+    .font-scaler button:hover { background: rgba(255, 255, 255, 0.14); box-shadow: none; color: #fff; }
+    .font-scale-label { color: #c5d0e4; }
+
+    .top-header .btn-dark { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .top-header .btn-dark:hover { background: #dcba3d; }
+
+    .nav-tabs { gap: 4px; padding: 10px 0; }
+    .nav-tab { color: #c5d0e4; border-radius: 999px; padding: 8px 15px; }
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+    .nav-tab.active { background: var(--gold); color: var(--navy); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+    .nav-tab.sheet-tab-highlight:not(.active) {
+      background: rgba(52, 211, 153, 0.14); color: #86efc4; border-color: rgba(134, 239, 196, 0.35);
+    }
+
+    .color-legend-bar { background: var(--cream-2); border-top: none; padding: 9px 0; }
+    .legend-title { color: var(--navy-2); letter-spacing: 0.04em; }
+    .pill { box-shadow: 0 1px 0 rgba(11, 31, 58, 0.04); }
+
+    /* ---------- Type ---------- */
+    .section-title {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 2.4em; line-height: 1.08; color: var(--navy); letter-spacing: -0.005em;
+    }
+    .section-kicker {
+      text-transform: none; letter-spacing: 0.02em;
+      font-size: 0.85rem; font-weight: 700; color: var(--gold-deep);
+    }
+    .card h3, .card-essay h3, .card-article h3, .card-original h3, .transformer-card h3 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 1.5em; line-height: 1.2; letter-spacing: 0;
+    }
+    .badge { text-transform: none; letter-spacing: 0.01em; font-size: 0.78rem; padding: 4px 12px; }
+    .badge-taskcode { font-family: var(--font-mono); font-size: 0.78rem; text-transform: none; }
+
+    /* ---------- Hero ---------- */
+    .hero-banner {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(90% 130% at 100% 0%, rgba(201, 162, 39, 0.24) 0%, rgba(201, 162, 39, 0) 58%),
+        linear-gradient(135deg, #0b1f3a 0%, #14335c 100%);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: 26px;
+      padding: 40px 44px 38px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-banner::before {
+      content: ''; position: absolute; left: 44px; top: 0;
+      width: 84px; height: 5px; background: var(--gold); border-radius: 0 0 6px 6px;
+    }
+    .hero-kicker {
+      background: rgba(201, 162, 39, 0.16); border: 1px solid rgba(201, 162, 39, 0.45);
+      color: var(--gold-soft); text-transform: none; letter-spacing: 0.02em;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero-banner h2 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 3em; line-height: 1.06; letter-spacing: -0.01em;
+      margin-bottom: 14px; max-width: 18em;
+    }
+    .hero-banner p { color: #d3dcec; font-size: 1.04em; line-height: 1.65; max-width: 62ch; }
+
+    /* ---------- Cards ---------- */
+    .card, .metric-card, .comp-table-wrap, .writing-sheet-controls {
+      border-color: var(--border-soft); box-shadow: var(--shadow-sm);
+    }
+    .card { border-radius: 18px; }
+    .card-essay, .card-article, .card-original {
+      border-width: 1px; border-top-width: 5px; border-radius: 20px; box-shadow: var(--shadow-sm);
+    }
+    .card-essay { border-color: var(--essay-border); border-top-color: var(--essay); background: linear-gradient(180deg, #f1f7ff, #fbfdff 70%); }
+    .card-article { border-color: var(--article-border); border-top-color: var(--article); background: linear-gradient(180deg, #fff5ea, #fffdfa 70%); }
+    .card-original { border-color: var(--original-border); border-top-color: var(--original); background: linear-gradient(180deg, #e8faf2, #fafffc 70%); }
+
+    .metric-card { border-radius: 18px; padding: 20px; }
+    .metric-icon { width: 54px; height: 54px; border-radius: 15px; font-family: var(--font-display); font-weight: 400; font-size: 1.55rem; }
+
+    .callout-rule {
+      border-left-width: 6px; border-radius: 16px; padding: 18px 22px;
+      box-shadow: var(--shadow-sm); line-height: 1.65;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-dark, .btn-outline, .btn-fullscreen, .timer-btn, .filter-btn, .guide-toggle-btn { transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s; }
+    .btn-dark { background: var(--navy); border-color: var(--navy); box-shadow: 0 1px 2px rgba(11, 31, 58, 0.2); }
+    .btn-dark:hover { background: var(--navy-2); box-shadow: 0 4px 12px rgba(11, 31, 58, 0.22); }
+    .btn-outline { border-color: var(--line-warm); background: #fffdf8; color: var(--navy); }
+    .btn-outline:hover { background: var(--cream-2); border-color: #cdbf98; }
+    .btn-dark:active, .btn-outline:active, .timer-btn:active { transform: translateY(1px); }
+    .btn-fullscreen { background: var(--navy); border-color: var(--navy); }
+    .btn-fullscreen:hover { background: var(--navy-2); }
+
+    /* ---------- Comparison table ---------- */
+    .comp-table-wrap { border-radius: 20px; box-shadow: var(--shadow-md); }
+    .comp-header {
+      background: var(--navy); border-bottom: 3px solid var(--gold);
+      text-transform: none; letter-spacing: 0.02em; font-size: 0.92rem; font-weight: 700; padding: 16px 22px;
+    }
+    .comp-row-btn { background: #fffdf8; padding: 16px 22px; border-top-color: var(--border-soft); }
+    .comp-row-btn:hover { background: var(--cream-2); }
+    .comp-detail { background: #fbf7ee; border-top-color: var(--line-warm); padding: 16px 22px; }
+
+    /* ---------- Exam paper & bubbles ---------- */
+    .exam-paper-box { border-color: var(--navy); box-shadow: var(--shadow-md); }
+    .cambridge-margin-strip { background: var(--cream-2); border-right-color: var(--line-warm); }
+    .cambridge-margin-text { color: var(--gold-deep); }
+    .exam-paper-body { line-height: 1.7; }
+    .exam-paper-top { border-bottom-color: var(--line-warm); }
+    .cambridge-bubble { border-color: var(--navy); box-shadow: 0 1px 0 rgba(11, 31, 58, 0.06); }
+    .cambridge-bubble.tail-left::after, .cambridge-bubble.tail-right::after { border-color: var(--navy); }
+
+    /* ---------- Model-answer reading box ---------- */
+    .model-text-box {
+      background: #fffdf8; border-color: var(--line-warm); border-radius: 18px;
+      font-family: var(--font-serif); font-size: 0.95em; line-height: 2; padding: 26px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-btn { border-radius: 999px; padding: 7px 14px; }
+    .filter-btn.active-ring { box-shadow: 0 0 0 2px #fffdf8, 0 0 0 4px var(--navy); }
+    .hl { padding: 2px 6px; }
+
+    /* ---------- Practice lab & rubric ---------- */
+    .transformer-card { border-radius: 18px; box-shadow: var(--shadow-sm); }
+    .quiz-card { background: #fffdf8; border-color: var(--border-soft); border-radius: 16px; box-shadow: var(--shadow-sm); }
+    .progress-track { background: #e9e1cb; height: 9px; }
+    .rubric-table-wrap { border-color: var(--line-warm); border-radius: 18px; box-shadow: var(--shadow-sm); }
+    .rubric-table th {
+      background: var(--navy); border-bottom: 3px solid var(--gold);
+      text-transform: none; letter-spacing: 0.02em; font-size: 0.9rem; font-weight: 700; padding: 14px 18px;
+    }
+    .rubric-table td { padding: 16px 18px; border-top-color: var(--border-soft); }
+    .rubric-band-cell { font-family: var(--font-display); font-weight: 400; font-size: 1.6em; }
+    .rubric-subhead { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+
+    /* ---------- Teacher guides, timers ---------- */
+    .teacher-guide-box { border: 1px solid var(--line-warm); border-left: 5px solid var(--gold); box-shadow: var(--shadow-sm); }
+    .task-card-toolbar { background: var(--cream-2); border-color: var(--navy); border-width: 2px; border-bottom: none; }
+    .timer-display-pill { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.01em; border-radius: 12px; }
+    .timer-btn { border-color: var(--line-warm); background: #fffdf8; color: var(--navy); border-radius: 9px; }
+    .timer-btn:hover { background: var(--cream-2); }
+    .timer-btn.btn-start { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .timer-btn.btn-start:hover { background: #115e59; }
+    .timer-btn.btn-pause { background: #d97706; border-color: #d97706; color: #fff; }
+    .timer-btn.btn-pause:hover { background: #b45309; }
+    .timer-progress-track { background: #e9e1cb; }
+
+    .fullscreen-overlay { background: var(--cream); }
+    .fullscreen-topbar { border-color: var(--navy); border-bottom: 4px solid var(--gold); box-shadow: var(--shadow-md); }
+    .btn-exit-fs { border-radius: 12px; }
+
+    /* ---------- Student writing sheet ---------- */
+    .a4-sheet { border-color: var(--navy); box-shadow: var(--shadow-md); }
+    .sheet-title-bar { border-bottom-color: var(--navy); }
+    .field-label { text-transform: none; letter-spacing: 0.01em; font-size: 0.8rem; color: var(--navy-2); }
+    .sheet-input { background: #fffdf8; border-color: #a9b3c4; transition: border-color 0.15s, box-shadow 0.15s; }
+    .sheet-input:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.3); background: #fff; }
+    .checkbox-option input { accent-color: var(--navy); }
+    .teacher-assessment-box { border-color: var(--navy); }
+
+    /* ---------- Footer bars & toast ---------- */
+    .presenter-bar {
+      background: rgba(255, 253, 247, 0.95); backdrop-filter: blur(10px);
+      border-top: 2px solid var(--gold); box-shadow: 0 -6px 20px rgba(11, 31, 58, 0.1); padding: 10px 16px;
+    }
+    #slide-indicator { font-family: var(--font-display); font-size: 1.1rem !important; font-weight: 400 !important; letter-spacing: 0.01em; }
+    .attribution-footer {
+      background: var(--navy); border-top: 3px solid var(--gold); color: var(--gold-soft);
+      font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.03em; border-radius: 16px;
+    }
+    .toast-banner { background: var(--navy); border-left: 4px solid var(--gold); border-radius: 12px; }
+
+    /* ---------- Accessibility ---------- */
+    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    .top-header :focus-visible, .fullscreen-topbar :focus-visible { outline-color: var(--gold); }
+    .module-section, .timer-timesup-badge { animation-duration: 0.22s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .module-section, .timer-timesup-badge { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 640px) {
+      .hero-banner { padding: 30px 22px 28px; border-radius: 20px; }
+      .hero-banner::before { left: 22px; }
+      .hero-banner h2 { font-size: 2.25em; }
+      .section-title { font-size: 2em; }
+      .brand-title { font-size: 1.2rem; }
+      .brand-subtitle { display: none; }
+      .model-text-box { padding: 18px; }
+    }
+
+    /* ---------- Final touch-ups ---------- */
+    .comp-header, .comp-row-btn { padding-right: 34px; }
+    .rubric-band-cell { font-size: 1.8em; }
+    @media (max-width: 640px) {
+      .presenter-bar .btn-outline, .presenter-bar .btn-dark { white-space: nowrap; padding: 8px 12px; }
+      #slide-indicator { font-size: 0.95rem !important; }
+    }
+
+    /* =====================================================================
+       11. PRINT MEDIA QUERIES (3 CLEAN PRINT MODES)
+       ===================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: transparent !important;
+        opacity: 0 !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        display: block !important;
+      }
+
+      .no-print,
+      .top-header,
+      .presenter-bar,
+      .attribution-footer,
+      .teacher-guide-box,
+      .guide-toggle-btn,
+      .writing-sheet-controls,
+      .toast-banner,
+      .task-card-toolbar,
+      .fullscreen-overlay {
+        display: none !important;
+      }
+
+      main.workspace {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10.5pt !important;
+      }
+
+      .module-section {
+        display: none !important;
+      }
+
+      /* MODE 1: Print ONLY the Student Writing Sheet (1 Clean A4 Page) */
+      body.print-sheet-only #module-7 {
+        display: block !important;
+      }
+
+      /* MODE 2: Print ONLY the 2 New Practice Exam Tasks (1 per Page) */
+      body.print-tasks-only #module-6 {
+        display: block !important;
+      }
+
+      /* MODE 3: Print New Exam Tasks + Student Writing Sheet */
+      body.print-tasks-and-sheet #module-6,
+      body.print-tasks-and-sheet #module-7 {
+        display: block !important;
+      }
+
+      /* Default fallback if user presses Ctrl+P directly */
+      body:not(.print-sheet-only):not(.print-tasks-only):not(.print-tasks-and-sheet) .module-section.active {
+        display: block !important;
+      }
+
+      .print-task-page {
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0 !important;
+      }
+
+      body.print-tasks-only .print-task-page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .exam-paper-box {
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+        border-radius: 4px !important;
+      }
+
+      .a4-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: 1.5px solid #000000 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 5mm 8mm 4mm 8mm !important;
+        margin: 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .sheet-title-bar {
+        padding-bottom: 5px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .pen-line {
+        height: 8.4mm !important; /* 18 lines x 8.4mm = 151.2mm -> fits 1 exact A4 page cleanly with header */
+        border-bottom: 0.9pt solid #64748b !important;
+      }
+
+      .comment-line {
+        height: 7mm !important;
+      }
+
+      .sheet-input {
+        background: #ffffff !important;
+        border: 1pt solid #64748b !important;
+      }
+    }
+
+    /* ===== Tab 7: on-screen typing ===== */
+    .writing-area { display: block; min-height: calc(18 * 36px); line-height: 36px; font-size: 1rem; padding: 0 8px; border: none; border-bottom: 1px solid #94a3b8; border-radius: 0; resize: vertical;
+      background: repeating-linear-gradient(transparent 0, transparent 35px, #94a3b8 35px, #94a3b8 36px) local; margin-top: 4px; }
+    .writing-area:focus { background-color: #fffdf8; }
+    #pen-lines-wrap { display: none; }
+    .word-counter { display: inline-block; margin: 8px 0 12px; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; background: var(--cream-2); color: var(--navy-2); }
+    .word-counter.ok { background: #ecfdf5; color: #047857; }
+    .word-counter.warn { background: #fff7ed; color: #c2410c; }
+    @media print {
+      .word-counter, .a4-sheet label[for="sheet-writing"] { display: none !important; }
+      .writing-area { height: 151mm !important; min-height: 0 !important; line-height: 8.4mm !important; font-size: 11pt !important; border: none !important; resize: none; overflow: hidden;
+        background: repeating-linear-gradient(transparent 0, transparent calc(8.4mm - 0.9pt), #64748b calc(8.4mm - 0.9pt), #64748b 8.4mm) local !important; }
+      body.print-blank-lines .writing-area { display: none !important; }
+      body.print-blank-lines #pen-lines-wrap { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP HEADER & NAVIGATION ==================== -->
+  <header class="top-header no-print">
+    <div class="container">
+      <!-- Top Row -->
+      <div class="header-top-row">
+        <div class="brand-group">
+          <div class="brand-badge">Ex6</div>
+          <div>
+            <h1 class="brand-title">IGCSE ESL: Essay vs. Article Teaching Toolkit</h1>
+            <p class="brand-subtitle">Grade 10 Classroom Resource · Syllabuses 0510 / 0511 / 0991 / 0993</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="font-scaler" title="Adjust Projector Font Size">
+            <button id="btn-font-dec" type="button" aria-label="Decrease font size">A−</button>
+            <span id="font-scale-label" class="font-scale-label">100%</span>
+            <button id="btn-font-inc" type="button" aria-label="Increase font size">A+</button>
+          </div>
+          <button id="btn-toggle-legend" type="button" class="btn-dark">Color Key</button>
+        </div>
+      </div>
+
+      <!-- 7 Interactive Module Tabs -->
+      <nav class="nav-tabs" aria-label="Presentation Modules">
+        <button data-module="1" class="nav-tab active">1. Overview &amp; Spec</button>
+        <button data-module="2" class="nav-tab">2. Key Differences</button>
+        <button data-module="3" class="nav-tab">3. Past Paper Models</button>
+        <button data-module="4" class="nav-tab">4. Practice Lab</button>
+        <button data-module="5" class="nav-tab">5. Examiner Toolkit</button>
+        <button data-module="6" class="nav-tab">6. New Exam Tasks</button>
+        <button data-module="7" class="nav-tab sheet-tab-highlight">7. Student Writing Sheet</button>
+      </nav>
+    </div>
+
+    <!-- Persistent Color-Coding Legend Bar -->
+    <div id="color-legend-bar" class="color-legend-bar">
+      <div class="container legend-inner">
+        <span class="legend-title">Color Key:</span>
+        <div class="legend-pills">
+          <span class="pill pill-essay"><span class="pill-dot"></span>Essay (Formal / Teacher)</span>
+          <span class="pill pill-article"><span class="pill-dot"></span>Article (Semi-Formal / Magazine)</span>
+          <span class="pill pill-original"><span class="pill-dot"></span>Original Developed Ideas</span>
+          <span class="pill pill-cohesion"><span class="pill-dot"></span>Linking &amp; Cohesion</span>
+          <span class="pill pill-hook"><span class="pill-dot"></span>Hooks &amp; Register Markers</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="workspace">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: OVERVIEW & EXAM SPEC                                         -->
+    <!-- =================================================================== -->
+    <section id="module-1" class="module-section active stack-lg">
+      <div class="hero-banner">
+        <span class="hero-kicker">Cambridge IGCSE ESL · Paper 1, Exercise 6</span>
+        <h2>Essay vs. Article Writing: Know Your Audience, Win the Marks</h2>
+        <p>
+          Across syllabuses <strong>0510, 0511, 0991, and 0993</strong>, Paper 1 Exercise 6 tests extended opinion writing. Both an <strong style="color:#93c5fd;">Essay</strong> and an <strong style="color:#fdba74;">Article</strong> can appear—and matching your register to the exact reader is the secret to top-band Language marks.
+        </p>
+      </div>
+
+      <!-- 3 Key Exam Spec Metrics -->
+      <div class="grid-3">
+        <div class="metric-card">
+          <div class="metric-icon" style="background:#f1f5f9;color:#0f172a;">120+</div>
+          <div>
+            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#64748b;">Word Count</div>
+            <div style="font-size:1.15rem;font-weight:800;">120 – 160 Words</div>
+            <div style="font-size:0.78rem;color:#64748b;">Sweet spot: ~145–155 words</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon" style="background:var(--cohesion-light);color:var(--cohesion);">15</div>
+          <div>
+            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#64748b;">Total Marks</div>
+            <div style="font-size:1.15rem;font-weight:800;">6 Content + 9 Language</div>
+            <div style="font-size:0.78rem;color:#64748b;">Register &amp; style are heavily assessed</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon" style="background:var(--original-light);color:var(--original);">4¶</div>
+          <div>
+            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#64748b;">Blueprint</div>
+            <div style="font-size:1.15rem;font-weight:800;">4 Clear Paragraphs</div>
+            <div style="font-size:0.78rem;color:#64748b;">Intro · Body 1 · Body 2 · Conclusion</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Golden Exam Rule Callout -->
+      <div class="callout-rule">
+        <strong style="color:var(--hook);">Examiner's Golden Rule:</strong>
+        <span style="color:#334155;">
+          Never treat an Essay and an Article the same! Writing a chatty, contracted Essay to your teacher—or a stiff, robotic Article for your school magazine—will cap your <strong>Language score (out of 9)</strong> even if your spelling and grammar are spotless.
+        </span>
+      </div>
+
+      <!-- Visual Summary Cards -->
+      <div class="grid-2">
+        <div class="card-essay stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-essay">Format A · Essay</span>
+            <strong style="font-size:0.8rem;color:var(--essay);">Audience: Class Teacher</strong>
+          </div>
+          <h3 style="color:var(--essay-dark);margin:4px 0;">Formal, Objective &amp; Academic</h3>
+          <ul style="padding-left:18px;margin:0;color:#334155;font-size:0.92em;" class="stack-sm">
+            <li><strong>Strictly formal register:</strong> Zero contractions (<em>don't, it's</em>), slang, or exclamation marks.</li>
+            <li><strong>Third-person objective voice:</strong> Discusses <em>"young people, employees, society"</em> instead of addressing <em>"you"</em>.</li>
+            <li><strong>Neutral opening:</strong> Introduces the topic calmly without a magazine hook.</li>
+            <li><strong>Academic linkers:</strong> <em>Furthermore, Consequently, On the other hand, In conclusion.</em></li>
+            <li><strong>No catchy title required:</strong> Start directly into Paragraph 1.</li>
+          </ul>
+        </div>
+
+        <div class="card-article stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-article">Format B · Article</span>
+            <strong style="font-size:0.8rem;color:var(--article);">Audience: School Magazine</strong>
+          </div>
+          <h3 style="color:var(--article-dark);margin:4px 0;">Semi-Formal, Lively &amp; Engaging</h3>
+          <ul style="padding-left:18px;margin:0;color:#334155;font-size:0.92em;" class="stack-sm">
+            <li><strong>Catchy headline required:</strong> Immediately grabs fellow students' attention.</li>
+            <li><strong>Direct reader engagement:</strong> Uses <em>you, we, our</em> and rhetorical questions.</li>
+            <li><strong>Lively opening hook:</strong> Opens with a relatable scenario, bold question, or vivid image.</li>
+            <li><strong>Natural contractions allowed:</strong> <em>It's, doesn't, wouldn't</em> sound authentic and friendly.</li>
+            <li><strong>Memorable ending:</strong> Finishes with a punchy opinion or thought-provoking question.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4-Paragraph Universal Blueprint -->
+      <div class="card-original stack-md">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="color:var(--original);margin:0;">The Universal 4-Paragraph Blueprint (Works for Both!)</h3>
+          <span class="badge badge-original">Top-Band Content Strategy</span>
+        </div>
+        <div class="grid-4">
+          <div class="card" style="padding:14px;border-color:var(--original-border);">
+            <strong style="color:var(--original);font-size:0.82rem;text-transform:uppercase;">1. Introduction</strong>
+            <p style="font-size:0.86em;color:#334155;margin:6px 0 0 0;">State the topic neutrally (Essay) or hook the reader with a question (Article).</p>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--original-border);">
+            <strong style="color:var(--original);font-size:0.82rem;text-transform:uppercase;">2. Body Paragraph 1</strong>
+            <p style="font-size:0.86em;color:#334155;margin:6px 0 0 0;">Develop one side (e.g., advantages) by paraphrasing prompt bubbles + explaining why.</p>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--original-border);">
+            <strong style="color:var(--original);font-size:0.82rem;text-transform:uppercase;">3. Body Paragraph 2</strong>
+            <p style="font-size:0.86em;color:#334155;margin:6px 0 0 0;">Present the opposing side (e.g., drawbacks) + add <strong>at least 1–2 original ideas</strong>.</p>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--original-border);">
+            <strong style="color:var(--original);font-size:0.82rem;text-transform:uppercase;">4. Conclusion</strong>
+            <p style="font-size:0.86em;color:#334155;margin:6px 0 0 0;">Weigh both sides briefly and state your own clear final opinion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: KEY DIFFERENCES (ESSAY VS. ARTICLE)                          -->
+    <!-- =================================================================== -->
+    <section id="module-2" class="module-section stack-lg">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Module 2 · Side-by-Side Comparison</span>
+          <h2 class="section-title">Key Differences: Essay vs. Article</h2>
+          <p style="color:var(--text-muted);font-size:0.9em;margin:4px 0 0 0;">
+            Click any row to reveal how the exact same idea changes between an Essay and an Article.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-expand-all" type="button" class="btn-dark">Expand All Examples</button>
+          <button id="btn-collapse-all" type="button" class="btn-outline">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="comp-table-wrap">
+        <div class="comp-header">
+          <div>Feature</div>
+          <div style="color:#93c5fd;">Essay (Formal / Teacher)</div>
+          <div style="color:#fdba74;">Article (Semi-Formal / Magazine)</div>
+          <div style="text-align:right;">Demo</div>
+        </div>
+        <div id="comparison-rows"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: PAST PAPER MODELS (INTERACTIVE ANNOTATED RESPONSES)          -->
+    <!-- =================================================================== -->
+    <section id="module-3" class="module-section stack-lg">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Module 3 · Real Cambridge Past Papers</span>
+          <h2 class="section-title">Annotated Band 1 Model Responses</h2>
+          <p style="color:var(--text-muted);font-size:0.9em;margin:4px 0 0 0;">
+            Switch between the two official past papers and use the color-coding buttons to isolate top-band features.
+          </p>
+        </div>
+        <!-- Switcher Buttons -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-show-past-article" type="button" class="btn-dark" style="background:var(--article);border-color:var(--article);">
+            Past Paper 1: Article (0510/11/M/J/25)
+          </button>
+          <button id="btn-show-past-essay" type="button" class="btn-outline">
+            Past Paper 2: Essay (0510/13/O/N/24)
+          </button>
+        </div>
+      </div>
+
+      <!-- PAST PAPER 1: ARTICLE (0510/11/M/J/25) -->
+      <div id="past-paper-article-panel" class="stack-lg">
+        <div class="exam-paper-box">
+          <div class="cambridge-margin-strip">
+            <span class="cambridge-margin-text">DO NOT WRITE IN THIS MARGIN</span>
+          </div>
+          <div class="exam-paper-body">
+            <div class="exam-paper-top">
+              <div>
+                <strong style="font-size:0.95rem;">Exercise 6 · Question 17</strong>
+                <div style="font-size:0.78rem;color:#64748b;">Official Cambridge Past Paper Prompt</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-article">ARTICLE</span>
+                <span class="badge-taskcode">Task Code: 0510/11/M/J/25</span>
+              </div>
+            </div>
+
+            <p>In class, you have been discussing whether employees should be required to work for a maximum of four days a week, giving them three days of free time.</p>
+            <p>Here are some comments from your classmates:</p>
+
+            <div class="bubbles-grid">
+              <div class="cambridge-bubble tail-left"><strong><em>People would be happier!</em></strong></div>
+              <div class="cambridge-bubble tail-right">Would they earn less?</div>
+              <div class="cambridge-bubble tail-left">Everyone would get more done.</div>
+              <div class="cambridge-bubble tail-right">The company would need more staff.</div>
+            </div>
+
+            <p><strong>Now write an article for your school magazine, giving your views.</strong></p>
+            <p style="font-size:0.92em;color:#334155;">The comments above may give you some ideas, and you should also use some ideas of your own. <strong>Write about 120 to 160 words.</strong></p>
+          </div>
+        </div>
+
+        <!-- Annotated Model Article -->
+        <div class="card-article stack-md">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <h3 style="color:var(--article-dark);margin:0;">Band 1 Model Article (15/15 Marks)</h3>
+              <p style="font-size:0.8rem;color:#64748b;margin:2px 0 0 0;">Click a filter button below to highlight specific exam criteria.</p>
+            </div>
+            <span class="pill pill-original">Word Count: 145 Words</span>
+          </div>
+
+          <div id="article-filters" class="filter-bar">
+            <button data-filter="all" class="filter-btn active-ring" style="background:#0f172a;color:#fff;">Highlight All</button>
+            <button data-filter="hl-original" class="filter-btn" style="background:var(--original-light);color:var(--original);border-color:var(--original-border);">Original Ideas</button>
+            <button data-filter="hl-cohesion" class="filter-btn" style="background:var(--cohesion-light);color:var(--cohesion);border-color:var(--cohesion-border);">Cohesion / Linkers</button>
+            <button data-filter="hl-hook" class="filter-btn" style="background:var(--hook-light);color:var(--hook);border-color:var(--hook-border);">Hooks &amp; Register</button>
+            <button data-filter="none" class="filter-btn" style="background:#ffffff;color:#475569;border-color:#cbd5e1;">Clear Highlights</button>
+          </div>
+
+          <div id="article-model-text" class="model-text-box">
+            <h4 style="text-align:center;font-size:1.25em;margin-bottom:14px;">
+              <span class="hl hl-active hl-hook">Three-Day Weekends: Dream or Reality?</span>
+            </h4>
+            <p>
+              <span class="hl hl-active hl-hook">Imagine having a three-day weekend every single week—sounds amazing, doesn't it?</span>
+              Recently, there has been lively debate over whether employees should work a maximum of four days a week.
+            </p>
+            <p>
+              <span class="hl hl-active hl-cohesion">On the one hand,</span>
+              shorter working weeks would leave people noticeably happier and less stressed. With extra time to recharge, workers would feel motivated and actually get more done during office hours.
+              <span class="hl hl-active hl-cohesion">Better yet,</span>
+              <span class="hl hl-active hl-original">fewer commuting days would cut traffic pollution, benefiting our environment too.</span>
+            </p>
+            <p>
+              <span class="hl hl-active hl-cohesion">However,</span>
+              switching to four days <span class="hl hl-active hl-hook">isn't without risks.</span>
+              Many employees worry they might earn less money if their hours are reduced.
+              <span class="hl hl-active hl-cohesion">Furthermore,</span>
+              companies would likely need to hire additional staff to cover the extra day off,
+              <span class="hl hl-active hl-original">which could significantly raise business costs.</span>
+            </p>
+            <p style="margin-bottom:0;">
+              <span class="hl hl-active hl-cohesion">Overall,</span>
+              while businesses must plan carefully, <span class="hl hl-active hl-hook">I believe a four-day week is definitely worth trying.</span>
+              <span class="hl hl-active hl-cohesion">After all,</span>
+              happier workers build stronger companies—<span class="hl hl-active hl-hook">don't you agree?</span>
+            </p>
+          </div>
+
+          <div class="card" style="background:#ffffff;border-color:var(--original-border);">
+            <strong style="color:var(--original);font-size:0.82rem;text-transform:uppercase;">Examiner's Note: Why This Scores 15/15</strong>
+            <p style="font-size:0.88em;color:#334155;margin:6px 0 0 0;">
+              <strong>Content (6/6):</strong> Paraphrases all 4 classmate bubbles naturally and adds 2 original points (<em>lower traffic pollution</em> &amp; <em>higher business costs</em>). <strong>Language (9/9):</strong> Authentic semi-formal school magazine voice with a catchy title, rhetorical questions (<em>"doesn't it?" / "don't you agree?"</em>), natural contractions (<em>isn't</em>), and smooth transitions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAST PAPER 2: ESSAY (0510/13/O/N/24) -->
+      <div id="past-paper-essay-panel" class="stack-lg" style="display:none;">
+        <div class="exam-paper-box">
+          <div class="cambridge-margin-strip">
+            <span class="cambridge-margin-text">DO NOT WRITE IN THIS MARGIN</span>
+          </div>
+          <div class="exam-paper-body">
+            <div class="exam-paper-top">
+              <div>
+                <strong style="font-size:0.95rem;">Exercise 6 · Question 17</strong>
+                <div style="font-size:0.78rem;color:#64748b;">Official Cambridge Past Paper Prompt</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-essay">ESSAY</span>
+                <span class="badge-taskcode">Task Code: 0510/13/O/N/24</span>
+              </div>
+            </div>
+
+            <p>You recently had a class discussion about the effects of playing computer games on young people. Your teacher has asked everyone in the class to write an essay on the subject.</p>
+            <p>Here are some comments from your classmates:</p>
+
+            <div class="bubbles-grid">
+              <div class="cambridge-bubble tail-left">Computer games are bad for your health.</div>
+              <div class="cambridge-bubble tail-right">I spend too much time playing computer games.</div>
+              <div class="cambridge-bubble tail-left"><em>Computer games teach useful skills.</em></div>
+              <div class="cambridge-bubble tail-right">Some computer games are very entertaining.</div>
+            </div>
+
+            <p><strong>Now write an essay for your class teacher, giving your opinions.</strong></p>
+            <p style="font-size:0.92em;color:#334155;">The comments above may give you some ideas, and you should also use some ideas of your own. <strong>Write about 120 to 160 words.</strong></p>
+          </div>
+        </div>
+
+        <!-- Annotated Model Essay -->
+        <div class="card-essay stack-md">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <h3 style="color:var(--essay-dark);margin:0;">Band 1 Model Essay (15/15 Marks)</h3>
+              <p style="font-size:0.8rem;color:#64748b;margin:2px 0 0 0;">Notice: No catchy title, zero contractions, and objective third-person voice throughout.</p>
+            </div>
+            <span class="pill pill-original">Word Count: 144 Words</span>
+          </div>
+
+          <div id="essay-filters" class="filter-bar">
+            <button data-filter="all" class="filter-btn active-ring" style="background:#0f172a;color:#fff;">Highlight All</button>
+            <button data-filter="hl-original" class="filter-btn" style="background:var(--original-light);color:var(--original);border-color:var(--original-border);">Original Ideas</button>
+            <button data-filter="hl-cohesion" class="filter-btn" style="background:var(--cohesion-light);color:var(--cohesion);border-color:var(--cohesion-border);">Cohesion / Linkers</button>
+            <button data-filter="hl-hook" class="filter-btn" style="background:var(--hook-light);color:var(--hook);border-color:var(--hook-border);">Formal Register Markers</button>
+            <button data-filter="none" class="filter-btn" style="background:#ffffff;color:#475569;border-color:#cbd5e1;">Clear Highlights</button>
+          </div>
+
+          <div id="essay-model-text" class="model-text-box">
+            <p>
+              <span class="hl hl-active hl-hook">Computer games have become an increasingly popular pastime among young people worldwide. While gaming provides clear benefits, its excessive use also raises serious concerns.</span>
+            </p>
+            <p>
+              <span class="hl hl-active hl-cohesion">On the one hand,</span>
+              <span class="hl hl-active hl-hook">computer games can have a positive influence on youth.</span>
+              <span class="hl hl-active hl-cohesion">In addition to</span>
+              being highly entertaining, many strategy games develop valuable skills such as problem-solving and quick decision-making.
+              <span class="hl hl-active hl-cohesion">Moreover,</span>
+              <span class="hl hl-active hl-original">online multiplayer platforms allow teenagers to collaborate with peers globally, strengthening their teamwork and communication abilities.</span>
+            </p>
+            <p>
+              <span class="hl hl-active hl-cohesion">On the other hand,</span>
+              <span class="hl hl-active hl-hook">prolonged gaming can negatively affect young people.</span>
+              Spending excessive hours in front of screens often leads to poor posture, eye strain, and reduced physical exercise.
+              <span class="hl hl-active hl-cohesion">Consequently,</span>
+              <span class="hl hl-active hl-original">students who fail to manage their gaming habits may also experience declining academic performance and disrupted sleep patterns.</span>
+            </p>
+            <p style="margin-bottom:0;">
+              <span class="hl hl-active hl-cohesion">In conclusion,</span>
+              <span class="hl hl-active hl-hook">although computer games offer entertainment and cognitive benefits, moderation is essential.</span>
+              <span class="hl hl-active hl-cohesion">Therefore,</span>
+              young people should balance screen time with healthy offline activities.
+            </p>
+          </div>
+
+          <div class="card" style="background:#ffffff;border-color:var(--essay-border);">
+            <strong style="color:var(--essay);font-size:0.82rem;text-transform:uppercase;">Examiner's Note: Why This Scores 15/15</strong>
+            <p style="font-size:0.88em;color:#334155;margin:6px 0 0 0;">
+              <strong>Register Upgrade:</strong> Converts the casual first-person bubble <em>"I spend too much time playing"</em> into formal third-person prose (<em>"Spending excessive hours in front of screens..."</em>). Adds original developed ideas (<em>global teamwork, declining grades, sleep disruption</em>) and uses academic cohesion (<em>Moreover, Consequently, Therefore</em>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: CLASSROOM PRACTICE LAB                                       -->
+    <!-- =================================================================== -->
+    <section id="module-4" class="module-section stack-lg">
+      <div>
+        <span class="section-kicker">Module 4 · Active Learning</span>
+        <h2 class="section-title">Interactive Classroom Practice Lab</h2>
+        <p style="color:var(--text-muted);font-size:0.9em;margin:4px 0 0 0;">
+          Project these two live activities so Grade 10 students can practice shifting register and spotting text types.
+        </p>
+      </div>
+
+      <!-- Activity A: Register Transformer -->
+      <div class="card stack-md">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-article" style="margin-bottom:6px;">Activity A · Live Morph</span>
+            <h3 style="margin:0;">The Register Transformer</h3>
+            <p style="font-size:0.85em;color:#64748b;margin:4px 0 0 0;">
+              Click any switch to transform a lively <strong>Article</strong> sentence into a formal <strong>Essay</strong> sentence (and back).
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-all-article" type="button" class="btn-outline" style="color:var(--article);border-color:var(--article-border);background:var(--article-light);">All Article</button>
+            <button id="btn-all-essay" type="button" class="btn-outline" style="color:var(--essay);border-color:var(--essay-border);background:var(--essay-light);">All Essay</button>
+          </div>
+        </div>
+        <div id="transformer-list" class="stack-sm"></div>
+      </div>
+
+      <!-- Activity B: Essay or Article Class Quiz -->
+      <div class="card stack-md">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-essay" style="margin-bottom:6px;">Activity B · 8-Question Quiz</span>
+            <h3 style="margin:0;">"Essay or Article?" Classroom Challenge</h3>
+            <p style="font-size:0.85em;color:#64748b;margin:4px 0 0 0;">
+              Have students vote by raising hands, then click <strong>Essay</strong> or <strong>Article</strong> to reveal instant feedback!
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="btn-dark" style="cursor:default;">Score: <span id="quiz-score">0</span> / <span id="quiz-total">8</span></span>
+            <button id="btn-reset-quiz" type="button" class="btn-outline">Reset Quiz</button>
+          </div>
+        </div>
+        <div id="quiz-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: EXAMINER'S TOOLKIT                                           -->
+    <!-- =================================================================== -->
+    <section id="module-5" class="module-section stack-lg">
+      <div>
+        <span class="section-kicker">Module 5 · High-Scoring Toolkit</span>
+        <h2 class="section-title">Examiner's Marking Criteria, Phrase Banks &amp; Checklist</h2>
+      </div>
+
+      <!-- Official Cambridge Marking Criteria — Table A: Content (6 Marks) -->
+      <div class="card stack-md">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-original" style="margin-bottom:6px;">Official Mark Scheme · 0510/12 June 2026</span>
+            <h3 style="margin:0;">Official Cambridge Marking Criteria — Table A: Content (6 Marks)</h3>
+            <p style="font-size:0.85em;color:#64748b;margin:4px 0 0 0;">
+              Exact Cambridge IGCSE descriptors for Questions 16 and 17. Notice how <strong>style for the text type</strong> and <strong>sense of purpose &amp; audience</strong> sit at the heart of Band 5–6.
+            </p>
+          </div>
+          <span class="pill pill-original">Questions 16 &amp; 17 · Up to 6 Marks</span>
+        </div>
+
+        <div class="rubric-table-wrap">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th style="text-align:center;">Marks</th>
+                <th>Description (Task Fulfilment &amp; Development of Ideas)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="rubric-band-56">
+                <td class="rubric-band-cell">5–6</td>
+                <td>
+                  <div class="rubric-subhead" style="color:#047857;">Task fulfilment</div>
+                  <ul class="rubric-list">
+                    <li>Task is fulfilled.</li>
+                    <li>Content is fully relevant throughout.</li>
+                    <li>Consistently appropriate style for the text type.</li>
+                    <li>Excellent sense of purpose and audience.</li>
+                  </ul>
+                  <div class="rubric-subhead" style="color:#047857;">Development of ideas</div>
+                  <ul class="rubric-list">
+                    <li>Content is very well developed.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="rubric-band-34">
+                <td class="rubric-band-cell">3–4</td>
+                <td>
+                  <div class="rubric-subhead" style="color:#1e40af;">Task fulfilment</div>
+                  <ul class="rubric-list">
+                    <li>Task is generally fulfilled.</li>
+                    <li>Content is generally relevant.</li>
+                    <li>Generally appropriate style for the text type.</li>
+                    <li>Generally good sense of purpose and audience.</li>
+                  </ul>
+                  <div class="rubric-subhead" style="color:#1e40af;">Development of ideas</div>
+                  <ul class="rubric-list">
+                    <li>Content is generally developed.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="rubric-band-12">
+                <td class="rubric-band-cell">1–2</td>
+                <td>
+                  <div class="rubric-subhead" style="color:#b45309;">Task fulfilment</div>
+                  <ul class="rubric-list">
+                    <li>Task is only partially fulfilled.</li>
+                    <li>Content is only partially relevant.</li>
+                    <li>Style for the text type is inconsistent or inappropriate.</li>
+                    <li>Insufficient sense of purpose and audience.</li>
+                  </ul>
+                  <div class="rubric-subhead" style="color:#b45309;">Development of ideas</div>
+                  <ul class="rubric-list">
+                    <li>Limited attempt to develop content.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="rubric-band-0">
+                <td class="rubric-band-cell">0</td>
+                <td>
+                  <strong style="color:#475569;">No creditable response.</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Companion Summary Card: Table B: Language (9 Marks) -->
+        <div class="card" style="background:var(--cohesion-light);border:1.5px solid var(--cohesion-border);padding:18px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <h4 style="color:var(--cohesion);margin:0;font-size:1rem;">Companion Guide — Table B: Language (9 Marks)</h4>
+            <span class="pill pill-cohesion">Assessed Alongside Table A</span>
+          </div>
+          <div class="grid-3" style="font-size:0.88em;">
+            <div class="card" style="padding:14px;border-color:var(--cohesion-border);">
+              <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">1. Range</strong>
+              <p style="margin:6px 0 0 0;color:#334155;">Uses a wide range of topic-specific vocabulary and varied simple &amp; complex sentence structures naturally.</p>
+            </div>
+            <div class="card" style="padding:14px;border-color:var(--cohesion-border);">
+              <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">2. Accuracy</strong>
+              <p style="margin:6px 0 0 0;color:#334155;">Demonstrates high control of grammar, verb tenses, spelling, and punctuation with only minor, non-impeding slips.</p>
+            </div>
+            <div class="card" style="padding:14px;border-color:var(--cohesion-border);">
+              <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">3. Organisation &amp; Cohesion</strong>
+              <p style="margin:6px 0 0 0;color:#334155;">Clear 4-paragraph layout, logical progression of ideas, and varied linking devices matched to the text type.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Phrase Banks -->
+      <div class="grid-2">
+        <div class="card-essay stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="color:var(--essay-dark);margin:0;">Formal Essay Phrase Bank</h3>
+            <span class="badge badge-essay">Academic</span>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--essay-border);">
+            <strong style="color:var(--essay);font-size:0.78rem;text-transform:uppercase;">Neutral Openings</strong>
+            <ul style="padding-left:18px;margin:6px 0 0 0;font-size:0.88em;color:#334155;">
+              <li><em>In recent years, there has been considerable debate regarding...</em></li>
+              <li><em>[Topic] has become an increasingly common issue in modern society.</em></li>
+              <li><em>While [topic] brings clear advantages, it also raises valid concerns.</em></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--essay-border);">
+            <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">Adding, Contrasting &amp; Results</strong>
+            <ul style="padding-left:18px;margin:6px 0 0 0;font-size:0.88em;color:#334155;">
+              <li><strong>Adding:</strong> <em>Furthermore, / Moreover, / In addition to this,</em></li>
+              <li><strong>Contrasting:</strong> <em>On the other hand, / Nevertheless, / Conversely,</em></li>
+              <li><strong>Result:</strong> <em>Consequently, / As a result, / Therefore,</em></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--essay-border);">
+            <strong style="color:var(--essay);font-size:0.78rem;text-transform:uppercase;">Formal Conclusions</strong>
+            <ul style="padding-left:18px;margin:6px 0 0 0;font-size:0.88em;color:#334155;">
+              <li><em>In conclusion, although..., the benefits clearly outweigh the drawbacks.</em></li>
+              <li><em>Taking all factors into account, it is essential that...</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-article stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="color:var(--article-dark);margin:0;">Engaging Article Phrase Bank</h3>
+            <span class="badge badge-article">Magazine</span>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--article-border);">
+            <strong style="color:var(--hook);font-size:0.78rem;text-transform:uppercase;">Lively Hooks &amp; Rhetorical Questions</strong>
+            <ul style="padding-left:18px;margin:6px 0 0 0;font-size:0.88em;color:#334155;">
+              <li><em>Have you ever wondered what life would be like without...?</em></li>
+              <li><em>Imagine waking up every Monday knowing...—sounds great, doesn't it?</em></li>
+              <li><em>Let's be honest: almost every teenager at our school has...</em></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--article-border);">
+            <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">Semi-Formal Transitions</strong>
+            <ul style="padding-left:18px;margin:6px 0 0 0;font-size:0.88em;color:#334155;">
+              <li><strong>Adding:</strong> <em>Better yet, / On top of that, / What's more,</em></li>
+              <li><strong>Contrasting:</strong> <em>However, it's not all good news. / Still, we must consider...</em></li>
+              <li><strong>Opinion:</strong> <em>In my view, / Personally, I'm convinced that...</em></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--article-border);">
+            <strong style="color:var(--article);font-size:0.78rem;text-transform:uppercase;">Memorable Endings</strong>
+            <ul style="padding-left:18px;margin:6px 0 0 0;font-size:0.88em;color:#334155;">
+              <li><em>So, next time you..., why not give it a second thought?</em></li>
+              <li><em>Overall, it's definitely worth a try—don't you agree?</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 15-Mark Student Self-Check Checklist with Progress Bar -->
+      <div class="card stack-md">
+        <div class="section-header">
+          <div>
+            <h3 style="margin:0;">Interactive 15-Mark Self-Check Checklist</h3>
+            <p style="font-size:0.85em;color:#64748b;margin:4px 0 0 0;">Use during peer-marking or before handing in your exam paper.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="checklist-status" class="pill pill-original">0 / 8 Checked (0%)</span>
+            <button id="btn-reset-checklist" type="button" class="btn-outline">Clear</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="checklist-progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="grid-2" style="font-size:0.9em;">
+          <div class="card" style="background:var(--original-light);border-color:var(--original-border);padding:16px;" class="stack-sm">
+            <strong style="color:var(--original);font-size:0.78rem;text-transform:uppercase;display:block;margin-bottom:8px;">Content (Up to 6 Marks)</strong>
+            <label style="display:flex;gap:8px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Directly answered the exact prompt and stated my clear opinion.</span></label>
+            <label style="display:flex;gap:8px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Paraphrased speech bubbles in my own words (no copying verbatim).</span></label>
+            <label style="display:flex;gap:8px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Added at least <strong>1–2 original ideas</strong> with brief reasons/examples.</span></label>
+            <label style="display:flex;gap:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Stayed within the <strong>120–160 word</strong> target range.</span></label>
+          </div>
+
+          <div class="card" style="background:var(--cohesion-light);border-color:var(--cohesion-border);padding:16px;">
+            <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;display:block;margin-bottom:8px;">Language (Up to 9 Marks)</strong>
+            <label style="display:flex;gap:8px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Matched register to reader (Formal Essay vs. Semi-Formal Article).</span></label>
+            <label style="display:flex;gap:8px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Organized cleanly into <strong>4 clear paragraphs</strong> (+ catchy title for Article).</span></label>
+            <label style="display:flex;gap:8px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Used varied linking devices and complex sentence structures.</span></label>
+            <label style="display:flex;gap:8px;cursor:pointer;"><input type="checkbox" class="exam-check" /> <span>Proofread for verb tenses, punctuation, and spelling accuracy.</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Grade 10 Mistakes -->
+      <div class="card" style="background:var(--hook-light);border:1.5px solid var(--hook-border);">
+        <h3 style="color:var(--hook);font-size:0.95rem;text-transform:uppercase;margin-bottom:12px;">Top 4 Grade 10 Mistakes to Avoid</h3>
+        <div class="grid-4" style="font-size:0.86em;">
+          <div class="card" style="padding:14px;border-color:var(--hook-border);">
+            <strong>1. Contractions in an Essay</strong>
+            <p style="color:#475569;margin:6px 0 0 0;">Write <em>"do not"</em> and <em>"it is"</em>—never <em>"don't"</em> or <em>"it's"</em>—when writing to your teacher.</p>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--hook-border);">
+            <strong>2. Copying Speech Bubbles</strong>
+            <p style="color:#475569;margin:6px 0 0 0;">Lifting prompt sentences word-for-word caps your Language mark. Always paraphrase!</p>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--hook-border);">
+            <strong>3. Missing Article Title</strong>
+            <p style="color:#475569;margin:6px 0 0 0;">A school magazine article without a catchy headline loses immediate reader impact.</p>
+          </div>
+          <div class="card" style="padding:14px;border-color:var(--hook-border);">
+            <strong>4. Over-Writing (180+ Words)</strong>
+            <p style="color:#475569;margin:6px 0 0 0;">Writing far beyond 160 words wastes exam time and leads to avoidable grammar errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: NEW EXAM TASKS (PRINTABLE CAMBRIDGE PDF FORMAT)              -->
+    <!-- =================================================================== -->
+    <section id="module-6" class="module-section stack-lg">
+      <!-- Top Action Bar (Hidden on Print) -->
+      <div class="card no-print section-header">
+        <div>
+          <span class="section-kicker" style="color:var(--original);">Module 6 · Classroom Assessments</span>
+          <h2 class="section-title">Two New Practice Exam Tasks</h2>
+          <p style="color:var(--text-muted);font-size:0.88em;margin:4px 0 0 0;">
+            Authentic Cambridge PDF format with prominent Task Codes. Students copy the Task Code onto their Writing Sheet.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-print-tasks-only" type="button" class="btn-dark">
+            🖨️ Print New Tasks Only
+          </button>
+          <button id="btn-print-tasks-and-sheet-m6" type="button" class="btn-dark" style="background:var(--essay);border-color:var(--essay);">
+            📄 Print Tasks + Writing Sheet
+          </button>
+          <button id="btn-jump-writing-sheet" type="button" class="btn-outline" style="color:var(--original);border-color:var(--original-border);background:var(--original-light);">
+            Open Student Writing Sheet →
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== NEW TASK 1: ARTICLE (IGCSE-ART-01) ==================== -->
+      <div class="task-wrapper print-task-page" data-task-id="task1">
+        <!-- Classroom Timer & Full Screen Toolbar (Hidden on Print) -->
+        <div class="task-card-toolbar no-print">
+          <div class="timer-widget">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;">
+              <span class="timer-display-pill" id="timer-display-task1">⏱ 30:00</span>
+              <span class="timer-timesup-badge" id="timer-timesup-task1">Time's Up!</span>
+              <div class="timer-btn-group">
+                <button type="button" class="timer-btn btn-start" data-timer-action="start" data-timer-id="task1">▶ Start</button>
+                <button type="button" class="timer-btn btn-pause" data-timer-action="pause" data-timer-id="task1">⏸ Pause</button>
+                <button type="button" class="timer-btn" data-timer-action="reset" data-timer-id="task1">↺ Reset</button>
+                <button type="button" class="timer-btn" data-timer-action="sub5" data-timer-id="task1">−5m</button>
+                <button type="button" class="timer-btn" data-timer-action="add5" data-timer-id="task1">+5m</button>
+              </div>
+            </div>
+            <div class="timer-progress-track">
+              <div class="timer-progress-fill" id="timer-progress-task1"></div>
+            </div>
+          </div>
+          <button type="button" class="btn-fullscreen" data-fs-task="task1">
+            ⛶ Full Screen
+          </button>
+        </div>
+
+        <div class="exam-paper-box has-toolbar" id="task-card-body-task1">
+          <div class="cambridge-margin-strip">
+            <span class="cambridge-margin-text">DO NOT WRITE IN THIS MARGIN &nbsp;&nbsp;&nbsp; DO NOT WRITE IN THIS MARGIN</span>
+          </div>
+          <div class="exam-paper-body">
+            <div class="exam-paper-top">
+              <div>
+                <strong style="font-size:1rem;">Exercise 6</strong>
+                <div style="font-size:0.84rem;font-weight:700;color:#475569;">Question 17</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-article">New Task 1 · Article</span>
+                <span class="badge-taskcode">Task Code: IGCSE-ART-01</span>
+              </div>
+            </div>
+
+            <p>
+              In class, you have been discussing whether teenagers should have part-time jobs during the school year.
+            </p>
+            <p>Here are some comments from your classmates:</p>
+
+            <div class="bubbles-grid">
+              <div class="cambridge-bubble tail-left"><strong><em>You earn your own money!</em></strong></div>
+              <div class="cambridge-bubble tail-right">Homework would suffer.</div>
+              <div class="cambridge-bubble tail-left">It builds real-world confidence.</div>
+              <div class="cambridge-bubble tail-right">Teenagers need time to relax.</div>
+            </div>
+
+            <p><strong>Now write an article for your school magazine, giving your views.</strong></p>
+            <p>The comments above may give you some ideas, and you should also use some ideas of your own.</p>
+            <p><strong>Write about 120 to 160 words.</strong></p>
+            <p style="font-size:0.9em;color:#334155;">
+              You will receive up to 6 marks for the content of your article and up to 9 marks for the language used.
+            </p>
+
+            <div class="print-page-footer">
+              Task Code: IGCSE-ART-01 &nbsp;|&nbsp; Created by Amanullah Khan | +966568959394
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle Teacher Planning Guide (Task 1) -->
+        <div class="no-print">
+          <button type="button" data-guide="guide-1" class="guide-toggle-btn" style="background:var(--article-light);color:var(--article);border:1.5px solid var(--article-border);">
+            <span>Toggle Teacher Planning Guide (New Task 1 — Article)</span>
+            <span class="guide-arrow">▼</span>
+          </button>
+          <div id="guide-1" class="teacher-guide-box" style="border:2px solid var(--article-border);">
+            <div class="grid-2" style="font-size:0.9em;">
+              <div>
+                <strong style="color:var(--article);font-size:0.78rem;text-transform:uppercase;">Suggested Title &amp; Hook</strong>
+                <p style="margin:4px 0 0 0;color:#334155;">
+                  <strong>Title:</strong> <em>Cash or Classwork? The Teen Job Debate</em><br />
+                  <strong>Hook:</strong> <em>"Imagine earning your own spending money every weekend—tempting, isn't it?"</em>
+                </p>
+              </div>
+              <div>
+                <strong style="color:var(--original);font-size:0.78rem;text-transform:uppercase;">Original Ideas to Add</strong>
+                <ul style="padding-left:18px;margin:4px 0 0 0;color:#334155;">
+                  <li>Teaches budgeting and financial independence before university.</li>
+                  <li>Risk of burnout or missing out on school sports and family time.</li>
+                </ul>
+              </div>
+              <div>
+                <strong style="color:#0f172a;font-size:0.78rem;text-transform:uppercase;">4-Paragraph Plan</strong>
+                <p style="margin:4px 0 0 0;color:#334155;">
+                  <strong>P1:</strong> Catchy hook + debate. <strong>P2:</strong> Pros (own money, confidence + budgeting). <strong>P3:</strong> Cons (homework suffering, need to relax + burnout). <strong>P4:</strong> Balanced verdict (e.g., weekend-only shifts).
+                </p>
+              </div>
+              <div>
+                <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">Target Vocabulary</strong>
+                <p style="margin:4px 0 0 0;color:#334155;"><em>financial independence, juggling deadlines, hands-on experience, burnout, strike a balance.</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== NEW TASK 2: ESSAY (IGCSE-ESS-02) ==================== -->
+      <div class="task-wrapper print-task-page" style="margin-bottom:48px;" data-task-id="task2">
+        <!-- Classroom Timer & Full Screen Toolbar (Hidden on Print) -->
+        <div class="task-card-toolbar no-print">
+          <div class="timer-widget">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;">
+              <span class="timer-display-pill" id="timer-display-task2">⏱ 30:00</span>
+              <span class="timer-timesup-badge" id="timer-timesup-task2">Time's Up!</span>
+              <div class="timer-btn-group">
+                <button type="button" class="timer-btn btn-start" data-timer-action="start" data-timer-id="task2">▶ Start</button>
+                <button type="button" class="timer-btn btn-pause" data-timer-action="pause" data-timer-id="task2">⏸ Pause</button>
+                <button type="button" class="timer-btn" data-timer-action="reset" data-timer-id="task2">↺ Reset</button>
+                <button type="button" class="timer-btn" data-timer-action="sub5" data-timer-id="task2">−5m</button>
+                <button type="button" class="timer-btn" data-timer-action="add5" data-timer-id="task2">+5m</button>
+              </div>
+            </div>
+            <div class="timer-progress-track">
+              <div class="timer-progress-fill" id="timer-progress-task2"></div>
+            </div>
+          </div>
+          <button type="button" class="btn-fullscreen" data-fs-task="task2">
+            ⛶ Full Screen
+          </button>
+        </div>
+
+        <div class="exam-paper-box has-toolbar" id="task-card-body-task2">
+          <div class="cambridge-margin-strip">
+            <span class="cambridge-margin-text">DO NOT WRITE IN THIS MARGIN &nbsp;&nbsp;&nbsp; DO NOT WRITE IN THIS MARGIN</span>
+          </div>
+          <div class="exam-paper-body">
+            <div class="exam-paper-top">
+              <div>
+                <strong style="font-size:1rem;">Exercise 6</strong>
+                <div style="font-size:0.84rem;font-weight:700;color:#475569;">Question 17</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-essay">New Task 2 · Essay</span>
+                <span class="badge-taskcode">Task Code: IGCSE-ESS-02</span>
+              </div>
+            </div>
+
+            <p>
+              You recently had a class discussion about whether students should be allowed to use Artificial Intelligence (AI) tools to help with schoolwork. Your teacher has asked everyone in the class to write an essay on the subject.
+            </p>
+            <p>Here are some comments from your classmates:</p>
+
+            <div class="bubbles-grid">
+              <div class="cambridge-bubble tail-left">AI explains difficult topics quickly.</div>
+              <div class="cambridge-bubble tail-right">Students might stop thinking for themselves.</div>
+              <div class="cambridge-bubble tail-left"><em>It saves hours of research time.</em></div>
+              <div class="cambridge-bubble tail-right">Teachers can't tell who really did the work.</div>
+            </div>
+
+            <p><strong>Now write an essay for your class teacher, giving your opinions.</strong></p>
+            <p>The comments above may give you some ideas, and you should also use some ideas of your own.</p>
+            <p><strong>Write about 120 to 160 words.</strong></p>
+            <p style="font-size:0.9em;color:#334155;">
+              You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used.
+            </p>
+
+            <div class="print-page-footer">
+              Task Code: IGCSE-ESS-02 &nbsp;|&nbsp; Created by Amanullah Khan | +966568959394
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle Teacher Planning Guide (Task 2) - 100% Visible & Unclipped -->
+        <div class="no-print" style="padding-bottom:24px;">
+          <button type="button" data-guide="guide-2" class="guide-toggle-btn" style="background:var(--essay-light);color:var(--essay);border:1.5px solid var(--essay-border);">
+            <span>Toggle Teacher Planning Guide (New Task 2 — Essay)</span>
+            <span class="guide-arrow">▼</span>
+          </button>
+          <div id="guide-2" class="teacher-guide-box" style="border:2px solid var(--essay-border);">
+            <div class="grid-2" style="font-size:0.9em;">
+              <div>
+                <strong style="color:var(--essay);font-size:0.78rem;text-transform:uppercase;">Formal Thesis &amp; Register Reminder</strong>
+                <p style="margin:4px 0 0 0;color:#334155;">
+                  No catchy title. Remind students to convert the contracted bubble <em>"Teachers can't tell..."</em> into formal prose: <em>"Educators may struggle to verify the authenticity of submitted assignments."</em>
+                </p>
+              </div>
+              <div>
+                <strong style="color:var(--original);font-size:0.78rem;text-transform:uppercase;">Original Ideas to Add</strong>
+                <ul style="padding-left:18px;margin:4px 0 0 0;color:#334155;">
+                  <li>AI tools sometimes produce inaccurate facts ("hallucinations").</li>
+                  <li>Offers free 24/7 personalized tutoring for students who cannot afford private tutors.</li>
+                </ul>
+              </div>
+              <div>
+                <strong style="color:#0f172a;font-size:0.78rem;text-transform:uppercase;">Balanced Arguments &amp; Linkers</strong>
+                <p style="margin:4px 0 0 0;color:#334155;">
+                  <strong>P2 (For):</strong> <em>On the one hand... Furthermore...</em> (fast explanations, research efficiency, accessible tutoring).<br />
+                  <strong>P3 (Against):</strong> <em>On the other hand... Consequently...</em> (over-reliance, plagiarism, factual errors).
+                </p>
+              </div>
+              <div>
+                <strong style="color:var(--cohesion);font-size:0.78rem;text-transform:uppercase;">Target Academic Vocabulary</strong>
+                <p style="margin:4px 0 0 0;color:#334155;"><em>academic integrity, over-reliance, critical thinking, authenticity, ethical guidelines, digital literacy.</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 7: DEDICATED PRINTABLE / SAVE-AS-PDF STUDENT WRITING SHEET      -->
+    <!-- =================================================================== -->
+    <section id="module-7" class="module-section stack-lg">
+      <!-- Top Print Controls (Hidden when printing) -->
+      <div class="writing-sheet-controls no-print">
+        <div>
+          <span class="section-kicker" style="color:var(--original);">Module 7 · Printable A4 Exam Sheet</span>
+          <h2 class="section-title" style="font-size:1.35em;">Student Writing Sheet (Type, Print or Save as PDF)</h2>
+          <p style="color:var(--text-muted);font-size:0.84em;margin:3px 0 0 0;">
+            Students can <strong>type their answer on screen</strong>, or print the blank sheet to write in pen. A typed sheet prints with the text on the ruled lines and can be saved as PDF.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btn-print-sheet-only" type="button" class="btn-dark" style="background:var(--original);border-color:var(--original);">
+            🖨️ Print Writing Sheet Only
+          </button>
+          <button id="btn-print-tasks-only-m7" type="button" class="btn-dark" style="background:var(--essay);border-color:var(--essay);">
+            🖨️ Print New Exam Tasks Only
+          </button>
+          <button id="btn-print-tasks-and-sheet" type="button" class="btn-dark">
+            📄 Print New Tasks + Writing Sheet
+          </button>
+          <button id="btn-clear-sheet" type="button" class="btn-outline">
+            Clear Form Fields
+          </button>
+        </div>
+      </div>
+
+      <!-- Authentic A4 Exam Writing Page -->
+      <div class="a4-sheet" id="student-writing-sheet">
+        <!-- Restored Formal Worksheet Header / Title -->
+        <div class="sheet-title-bar">
+          <div>
+            <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#475569;">
+              CAMBRIDGE IGCSE ENGLISH AS A SECOND LANGUAGE (0510 / 0511 / 0991 / 0993)
+            </div>
+            <h2 style="font-size:1.18rem;font-weight:800;margin:2px 0 2px 0;color:#0f172a;letter-spacing:0.01em;">
+              PAPER 1, EXERCISE 6 — STUDENT WRITING SHEET
+            </h2>
+            <div style="font-size:0.78rem;font-weight:600;color:#475569;">
+              Extended Writing Task (120–160 words) &nbsp;|&nbsp; Write clearly in pen.
+            </div>
+          </div>
+        </div>
+
+        <!-- Single Set of Student Metadata Fields (Zero placeholder/guide text) -->
+        <div class="sheet-meta-grid">
+          <div class="field-group">
+            <label for="input-student-name" class="field-label">Student Name</label>
+            <input id="input-student-name" type="text" class="sheet-input" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="input-date" class="field-label">Date</label>
+            <input id="input-date" type="text" class="sheet-input" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="sheet-meta-row-3">
+          <div class="field-group">
+            <label for="input-class" class="field-label">Class</label>
+            <input id="input-class" type="text" class="sheet-input" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="input-section" class="field-label">Section</label>
+            <input id="input-section" type="text" class="sheet-input" autocomplete="off" />
+          </div>
+          <div class="field-group task-code-box">
+            <label for="input-task-code" class="field-label" style="color:#854d0e;">Task Code</label>
+            <input id="input-task-code" type="text" class="sheet-input" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Text Type Checkboxes + Word Count Reminder -->
+        <div class="text-type-strip">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <strong style="font-size:0.76rem;text-transform:uppercase;color:#334155;">Text Type Attempted:</strong>
+            <label class="checkbox-option">
+              <input id="chk-type-essay" type="checkbox" /> <span>Essay</span>
+            </label>
+            <label class="checkbox-option">
+              <input id="chk-type-article" type="checkbox" /> <span>Article</span>
+            </label>
+          </div>
+          <span style="font-size:0.78rem;font-weight:700;color:#475569;font-style:italic;">
+            Write about 120 to 160 words.
+          </span>
+        </div>
+
+        <!-- 18 Crisp, Generously Spaced Ruled Lines for Writing in Pen -->
+        <!-- Type-on-screen writing area (ruled like the pen lines). Prints as typed; prints blank pen lines if left empty. -->
+        <label for="sheet-writing" class="field-label">Type your writing here</label>
+        <textarea id="sheet-writing" class="sheet-input writing-area" spellcheck="true" aria-describedby="sheet-counter"></textarea>
+        <div id="sheet-counter" class="no-print word-counter">0 words · aim for 120–160</div>
+        <div id="pen-lines-wrap" class="writing-lines-container" aria-label="Ruled writing area"></div>
+
+        <!-- Teacher Assessment & Comments Box -->
+        <div class="teacher-assessment-box">
+          <div class="assessment-header">
+            <strong style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;">
+              For Teacher Use Only
+            </strong>
+            <div class="marks-row">
+              <span>Content: <span class="mark-blank"></span> / 6</span>
+              <span>Language: <span class="mark-blank"></span> / 9</span>
+              <span>Total: <span class="mark-blank"></span> / 15</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;font-weight:800;color:#334155;margin-bottom:2px;">Teacher Comments:</div>
+            <div class="comment-line"></div>
+            <div class="comment-line"></div>
+            <div class="comment-line"></div>
+          </div>
+        </div>
+
+        <!-- Sheet Footer (Visible on Screen & Print) -->
+        <div class="print-page-footer">
+          Created by Amanullah Khan | +966568959394
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERSISTENT ON-SCREEN FOOTER ==================== -->
+    <div class="attribution-footer no-print">
+      Created by Amanullah Khan | +966568959394
+    </div>
+
+  </main>
+
+  <!-- ==================== STICKY BOTTOM PRESENTER BAR ==================== -->
+  <footer class="presenter-bar no-print">
+    <div class="presenter-bar-inner">
+      <button id="btn-prev" type="button" class="btn-outline">← Previous</button>
+
+      <div style="text-align:center;">
+        <div id="slide-indicator" style="font-size:0.82rem;font-weight:800;color:#0f172a;">
+          Tab 1 of 7 · Overview &amp; Exam Spec
+        </div>
+        <div id="progress-dots" class="progress-dots"></div>
+      </div>
+
+      <button id="btn-next" type="button" class="btn-dark">Next →</button>
+    </div>
+  </footer>
+
+  <!-- Full Screen Classroom Projector Overlay (Module 6 Tasks) -->
+  <div id="task-fullscreen-overlay" class="fullscreen-overlay no-print" role="dialog" aria-modal="true" aria-label="Full Screen Exam Task View">
+    <div class="fullscreen-topbar">
+      <div class="timer-widget">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:100%;">
+          <span id="fs-task-label" class="badge badge-article">Task</span>
+          <span class="timer-display-pill" id="fs-timer-display" style="font-size:1.3rem;padding:6px 16px;">⏱ 30:00</span>
+          <span class="timer-timesup-badge" id="fs-timer-timesup">Time's Up!</span>
+          <div class="timer-btn-group">
+            <button type="button" class="timer-btn btn-start" id="fs-timer-start">▶ Start</button>
+            <button type="button" class="timer-btn btn-pause" id="fs-timer-pause">⏸ Pause</button>
+            <button type="button" class="timer-btn" id="fs-timer-reset">↺ Reset</button>
+            <button type="button" class="timer-btn" id="fs-timer-sub5">−5m</button>
+            <button type="button" class="timer-btn" id="fs-timer-add5">+5m</button>
+          </div>
+        </div>
+        <div class="timer-progress-track" style="height:7px;">
+          <div class="timer-progress-fill" id="fs-timer-progress"></div>
+        </div>
+      </div>
+      <button type="button" id="btn-exit-fullscreen" class="btn-exit-fs">✕ Exit Full Screen</button>
+    </div>
+    <div id="fs-task-content" class="fullscreen-content"></div>
+  </div>
+
+  <!-- Non-blocking Toast Message -->
+  <div id="toast-banner" class="toast-banner no-print" role="status" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        /* --------------------------------------------------------------
+         * 1. MODULE NAVIGATION & KEYBOARD PRESENTER CONTROLS
+         * -------------------------------------------------------------- */
+        const moduleTitles = [
+          'Overview & Exam Spec',
+          'Key Differences (Essay vs. Article)',
+          'Past Paper Models (Annotated)',
+          'Classroom Practice Lab',
+          "Examiner's Toolkit",
+          'New Exam Tasks (Printable)',
+          'Student Writing Sheet (A4)'
+        ];
+
+        let currentModule = 1;
+        const totalModules = moduleTitles.length;
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.module-section');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const slideIndicator = document.getElementById('slide-indicator');
+        const progressDots = document.getElementById('progress-dots');
+
+        // Build bottom progress dots
+        for (let i = 1; i <= totalModules; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.dataset.dot = i;
+          dot.setAttribute('aria-label', `Go to Tab ${i}`);
+          dot.style.border = 'none';
+          dot.style.padding = '0';
+          dot.style.height = '8px';
+          dot.style.borderRadius = '9999px';
+          dot.style.transition = 'all 0.2s';
+          dot.addEventListener('click', () => goToModule(i));
+          progressDots.appendChild(dot);
+        }
+
+        function goToModule(num) {
+          if (num < 1 || num > totalModules) return;
+          currentModule = num;
+
+          sections.forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === currentModule);
+          });
+
+          navTabs.forEach((tab) => {
+            tab.classList.toggle('active', Number(tab.dataset.module) === currentModule);
+          });
+
+          progressDots.querySelectorAll('button').forEach((dot) => {
+            const active = Number(dot.dataset.dot) === currentModule;
+            dot.style.width = active ? '22px' : '8px';
+            dot.style.background = active ? '#0f172a' : '#cbd5e1';
+          });
+
+          slideIndicator.textContent = `Tab ${currentModule} of ${totalModules} · ${moduleTitles[currentModule - 1]}`;
+          btnPrev.disabled = currentModule === 1;
+          btnPrev.style.opacity = currentModule === 1 ? '0.45' : '1';
+          btnNext.disabled = currentModule === totalModules;
+          btnNext.style.opacity = currentModule === totalModules ? '0.45' : '1';
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navTabs.forEach((tab) => {
+          tab.addEventListener('click', () => goToModule(Number(tab.dataset.module)));
+        });
+        btnPrev.addEventListener('click', () => goToModule(currentModule - 1));
+        btnNext.addEventListener('click', () => goToModule(currentModule + 1));
+
+        let activeFullScreenTaskId = null;
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && activeFullScreenTaskId) {
+            closeTaskFullScreen();
+            return;
+          }
+          if (activeFullScreenTaskId) return;
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+          if (e.key === 'ArrowRight') goToModule(currentModule + 1);
+          if (e.key === 'ArrowLeft') goToModule(currentModule - 1);
+        });
+
+        goToModule(1);
+
+        /* --------------------------------------------------------------
+         * 2. TOAST HELPER, FONT SCALER & COLOR KEY TOGGLE
+         * -------------------------------------------------------------- */
+        const toastEl = document.getElementById('toast-banner');
+        let toastTimer = null;
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.style.display = 'block';
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.style.display = 'none';
+          }, 2600);
+        }
+
+        let fontScale = 1.0;
+        const scaleLabel = document.getElementById('font-scale-label');
+        document.getElementById('btn-font-inc').addEventListener('click', () => {
+          fontScale = Math.min(1.25, +(fontScale + 0.05).toFixed(2));
+          document.documentElement.style.setProperty('--font-scale', fontScale);
+          scaleLabel.textContent = `${Math.round(fontScale * 100)}%`;
+        });
+        document.getElementById('btn-font-dec').addEventListener('click', () => {
+          fontScale = Math.max(0.85, +(fontScale - 0.05).toFixed(2));
+          document.documentElement.style.setProperty('--font-scale', fontScale);
+          scaleLabel.textContent = `${Math.round(fontScale * 100)}%`;
+        });
+
+        document.getElementById('btn-toggle-legend').addEventListener('click', () => {
+          document.getElementById('color-legend-bar').classList.toggle('hidden');
+        });
+
+        /* --------------------------------------------------------------
+         * 3. TAB 2: INTERACTIVE COMPARISON TABLE
+         * -------------------------------------------------------------- */
+        const comparisonData = [
+          {
+            feature: 'Audience',
+            essay: 'Your class teacher (academic reader).',
+            article: 'School magazine or teen/general readers.',
+            essayEx: 'Written as a formal academic assignment for your English teacher.',
+            articleEx: 'Written for Grade 10 classmates reading the school magazine.'
+          },
+          {
+            feature: 'Purpose',
+            essay: 'Discuss an issue logically and reach a reasoned conclusion.',
+            article: 'Inform, persuade, and engage the reader.',
+            essayEx: 'Emphasizes objective balance, logic, and cause-and-effect.',
+            articleEx: 'Emphasizes reader interest, lively voice, and clear personal opinion.'
+          },
+          {
+            feature: 'Tone & Register',
+            essay: 'Strictly formal and objective; zero contractions or slang.',
+            article: 'Semi-formal, lively, friendly; natural contractions allowed.',
+            essayEx: '"It is evident that excessive screen time does not benefit adolescents."',
+            articleEx: '"Let\'s face it—too much screen time isn\'t doing any of us any favors!"'
+          },
+          {
+            feature: 'Title',
+            essay: 'Not required (a plain topic heading is optional).',
+            article: 'Strongly recommended—catchy and engaging.',
+            essayEx: 'Start straight into Paragraph 1 with no headline.',
+            articleEx: '"Three-Day Weekends: Dream or Reality?"'
+          },
+          {
+            feature: 'Opening',
+            essay: 'Neutral statement introducing the topic and debate.',
+            article: 'Lively hook (rhetorical question, relatable scenario, or bold claim).',
+            essayEx: '"In recent years, the impact of gaming on youth has sparked debate."',
+            articleEx: '"Imagine having a three-day weekend every week—sounds amazing, doesn\'t it?"'
+          },
+          {
+            feature: 'Reader Engagement',
+            essay: 'Avoids direct questions or addressing "you".',
+            article: 'Directly involves the reader using "you, we, our" & rhetorical questions.',
+            essayEx: '"A major concern is whether employees would receive reduced salaries."',
+            articleEx: '"Would you be willing to take a pay cut for an extra day off?"'
+          },
+          {
+            feature: 'Linking Style',
+            essay: 'Academic connectors: Furthermore, Consequently, Nevertheless, In conclusion.',
+            article: 'Natural transitions: Better yet, On top of that, However, After all.',
+            essayEx: '"Consequently, students may experience declining academic performance."',
+            articleEx: '"On top of that, staying up gaming ruins your focus in class!"'
+          }
+        ];
+
+        const comparisonRows = document.getElementById('comparison-rows');
+        comparisonData.forEach((item, i) => {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = `
+            <button type="button" class="comp-row-btn">
+              <strong style="color:#0f172a;">${i + 1}. ${item.feature}</strong>
+              <span style="color:var(--essay-dark);">${item.essay}</span>
+              <span style="color:var(--article-dark);">${item.article}</span>
+              <span class="comp-arrow" style="text-align:right;color:#64748b;font-weight:800;">▼</span>
+            </button>
+            <div class="comp-detail">
+              <div class="grid-2" style="font-size:0.88em;">
+                <div style="background:var(--essay-light);border:1px solid var(--essay-border);border-radius:12px;padding:12px;">
+                  <strong style="color:var(--essay);font-size:0.74rem;text-transform:uppercase;display:block;margin-bottom:4px;">Essay Example</strong>
+                  <span>${item.essayEx}</span>
+                </div>
+                <div style="background:var(--article-light);border:1px solid var(--article-border);border-radius:12px;padding:12px;">
+                  <strong style="color:var(--article);font-size:0.74rem;text-transform:uppercase;display:block;margin-bottom:4px;">Article Example</strong>
+                  <span>${item.articleEx}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          const btn = wrap.querySelector('.comp-row-btn');
+          const detail = wrap.querySelector('.comp-detail');
+          const arrow = wrap.querySelector('.comp-arrow');
+          btn.addEventListener('click', () => {
+            const isOpen = detail.classList.toggle('open');
+            arrow.textContent = isOpen ? '▲' : '▼';
+          });
+          comparisonRows.appendChild(wrap);
+        });
+
+        document.getElementById('btn-expand-all').addEventListener('click', () => {
+          document.querySelectorAll('.comp-detail').forEach((d) => d.classList.add('open'));
+          document.querySelectorAll('.comp-arrow').forEach((a) => (a.textContent = '▲'));
+        });
+        document.getElementById('btn-collapse-all').addEventListener('click', () => {
+          document.querySelectorAll('.comp-detail').forEach((d) => d.classList.remove('open'));
+          document.querySelectorAll('.comp-arrow').forEach((a) => (a.textContent = '▼'));
+        });
+
+        /* --------------------------------------------------------------
+         * 4. TAB 3: PAST PAPER SWITCHER & HIGHLIGHT FILTERS
+         * -------------------------------------------------------------- */
+        const btnShowArticle = document.getElementById('btn-show-past-article');
+        const btnShowEssay = document.getElementById('btn-show-past-essay');
+        const panelArticle = document.getElementById('past-paper-article-panel');
+        const panelEssay = document.getElementById('past-paper-essay-panel');
+
+        btnShowArticle.addEventListener('click', () => {
+          panelArticle.style.display = 'block';
+          panelEssay.style.display = 'none';
+          btnShowArticle.className = 'btn-dark';
+          btnShowArticle.style.background = 'var(--article)';
+          btnShowArticle.style.borderColor = 'var(--article)';
+          btnShowEssay.className = 'btn-outline';
+          btnShowEssay.style.background = '#ffffff';
+          btnShowEssay.style.borderColor = '#cbd5e1';
+        });
+
+        btnShowEssay.addEventListener('click', () => {
+          panelArticle.style.display = 'none';
+          panelEssay.style.display = 'block';
+          btnShowEssay.className = 'btn-dark';
+          btnShowEssay.style.background = 'var(--essay)';
+          btnShowEssay.style.borderColor = 'var(--essay)';
+          btnShowArticle.className = 'btn-outline';
+          btnShowArticle.style.background = '#ffffff';
+          btnShowArticle.style.borderColor = '#cbd5e1';
+        });
+
+        function setupHighlightFilters(filterBarId, textBoxId) {
+          const bar = document.getElementById(filterBarId);
+          const box = document.getElementById(textBoxId);
+          if (!bar || !box) return;
+          const btns = bar.querySelectorAll('.filter-btn');
+          const spans = box.querySelectorAll('.hl');
+
+          btns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.dataset.filter;
+              btns.forEach((b) => b.classList.remove('active-ring'));
+              btn.classList.add('active-ring');
+
+              spans.forEach((span) => {
+                if (target === 'all') {
+                  span.classList.add('hl-active');
+                  span.classList.remove('hl-dim');
+                } else if (target === 'none') {
+                  span.classList.remove('hl-active');
+                  span.classList.remove('hl-dim');
+                } else if (span.classList.contains(target)) {
+                  span.classList.add('hl-active');
+                  span.classList.remove('hl-dim');
+                } else {
+                  span.classList.remove('hl-active');
+                  span.classList.add('hl-dim');
+                }
+              });
+            });
+          });
+        }
+
+        setupHighlightFilters('article-filters', 'article-model-text');
+        setupHighlightFilters('essay-filters', 'essay-model-text');
+
+        /* --------------------------------------------------------------
+         * 5. TAB 4A: REGISTER TRANSFORMER
+         * -------------------------------------------------------------- */
+        const transformerData = [
+          {
+            article: "Let's be honest—most of us spend way too much time glued to our phones!",
+            essay: "It is widely acknowledged that many adolescents spend an excessive amount of time using smartphones.",
+            change: "Removed contraction ('Let's'), informal idiom ('glued to'), exclamation mark, and shifted 'us' to formal third-person 'adolescents'."
+          },
+          {
+            article: "Would you really want to earn less money just for an extra day off?",
+            essay: "A major concern is whether employees would receive reduced salaries in exchange for an additional rest day.",
+            change: "Converted direct rhetorical question + 'you' into an objective third-person statement with formal vocabulary."
+          },
+          {
+            article: "Better yet, computer games actually help you think faster and solve tricky problems.",
+            essay: "Furthermore, video games can enhance cognitive speed and develop complex problem-solving skills.",
+            change: "Upgraded semi-formal transition ('Better yet' → 'Furthermore'), removed 'you', and elevated vocabulary."
+          },
+          {
+            article: "Still, working a part-time job isn't easy when you've got loads of homework.",
+            essay: "Nevertheless, maintaining part-time employment is challenging for students who face heavy academic workloads.",
+            change: "Replaced contractions ('isn't', 'you've') and slang ('loads of') with formal academic phrasing."
+          },
+          {
+            article: "So, why not give a four-day week a try—don't you agree it's worth it?",
+            essay: "In conclusion, implementing a four-day working week appears to be a worthwhile initiative.",
+            change: "Replaced chatty sign-off and tag question ('don't you agree') with a formal concluding transition."
+          }
+        ];
+
+        const transformerList = document.getElementById('transformer-list');
+        const setModeFns = [];
+
+        transformerData.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'transformer-card';
+          card.dataset.mode = 'article';
+          card.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge badge-article mode-badge">Sentence ${idx + 1} · Article Style</span>
+              <button type="button" class="btn-outline toggle-reg-btn">Switch to Essay Style →</button>
+            </div>
+            <p class="reg-sentence" style="font-size:1.05em;font-weight:700;margin:0;color:#0f172a;">"${item.article}"</p>
+            <p class="reg-explain" style="display:none;margin:10px 0 0 0;padding:10px 12px;background:#ffffff;border-radius:10px;border:1px solid var(--essay-border);font-size:0.85em;color:#334155;">
+              <strong style="color:var(--cohesion);">What Changed:</strong> ${item.change}
+            </p>
+          `;
+
+          function setMode(mode) {
+            card.dataset.mode = mode;
+            const badge = card.querySelector('.mode-badge');
+            const btn = card.querySelector('.toggle-reg-btn');
+            const sentence = card.querySelector('.reg-sentence');
+            const explain = card.querySelector('.reg-explain');
+
+            if (mode === 'essay') {
+              card.classList.add('essay-mode');
+              badge.className = 'badge badge-essay mode-badge';
+              badge.textContent = `Sentence ${idx + 1} · Essay Style`;
+              btn.textContent = '← Switch to Article Style';
+              sentence.textContent = `"${item.essay}"`;
+              explain.style.display = 'block';
+            } else {
+              card.classList.remove('essay-mode');
+              badge.className = 'badge badge-article mode-badge';
+              badge.textContent = `Sentence ${idx + 1} · Article Style`;
+              btn.textContent = 'Switch to Essay Style →';
+              sentence.textContent = `"${item.article}"`;
+              explain.style.display = 'none';
+            }
+          }
+
+          card.querySelector('.toggle-reg-btn').addEventListener('click', () => {
+            setMode(card.dataset.mode === 'article' ? 'essay' : 'article');
+          });
+          setModeFns.push(setMode);
+          transformerList.appendChild(card);
+        });
+
+        document.getElementById('btn-all-article').addEventListener('click', () => setModeFns.forEach((fn) => fn('article')));
+        document.getElementById('btn-all-essay').addEventListener('click', () => setModeFns.forEach((fn) => fn('essay')));
+
+        /* --------------------------------------------------------------
+         * 6. TAB 4B: "ESSAY OR ARTICLE?" 8-QUESTION QUIZ
+         * -------------------------------------------------------------- */
+        const quizQuestions = [
+          { prompt: '"Have you ever wondered why teenagers love gaming so much?"', answer: 'article', reason: 'Direct rhetorical question addressing "you"—a classic Article hook.' },
+          { prompt: '"Furthermore, research indicates that prolonged screen exposure disrupts sleep."', answer: 'essay', reason: 'Formal academic connector ("Furthermore") and objective third-person voice.' },
+          { prompt: 'Feature: A catchy, attention-grabbing headline is strongly recommended.', answer: 'article', reason: 'Magazine articles require an engaging title; essays do not.' },
+          { prompt: '"It\'s a total game-changer for busy students!"', answer: 'article', reason: 'Uses a contraction ("It\'s"), lively idiom, and an exclamation mark.' },
+          { prompt: 'Audience: Written directly for your class teacher to assess your argument.', answer: 'essay', reason: 'IGCSE ESL Essays are written for an academic reader (your teacher).' },
+          { prompt: '"Consequently, companies may face significantly higher operational costs."', answer: 'essay', reason: 'Academic cause-and-effect linker ("Consequently") and formal vocabulary.' },
+          { prompt: '"So, next time you reach for your phone, why not set a timer?"', answer: 'article', reason: 'Friendly closing advice aimed straight at the reader ("you").' },
+          { prompt: '"In conclusion, while advantages exist, strict moderation remains essential."', answer: 'essay', reason: 'Balanced, formal concluding sentence with zero contractions.' }
+        ];
+
+        const quizGrid = document.getElementById('quiz-grid');
+        const scoreEl = document.getElementById('quiz-score');
+        document.getElementById('quiz-total').textContent = quizQuestions.length;
+        let quizScore = 0;
+
+        function renderQuiz() {
+          quizScore = 0;
+          scoreEl.textContent = '0';
+          quizGrid.innerHTML = '';
+
+          quizQuestions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.innerHTML = `
+              <div>
+                <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#64748b;">Question ${idx + 1}</div>
+                <p style="font-weight:700;margin:4px 0 0 0;color:#0f172a;">${q.prompt}</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" data-choice="essay" style="flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--essay-border);background:var(--essay-light);color:var(--essay);font-weight:800;font-size:0.8rem;">Essay</button>
+                <button type="button" data-choice="article" style="flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--article-border);background:var(--article-light);color:var(--article);font-weight:800;font-size:0.8rem;">Article</button>
+              </div>
+              <div class="quiz-feedback" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.82em;font-weight:600;"></div>
+            `;
+
+            const btns = card.querySelectorAll('button');
+            const feedback = card.querySelector('.quiz-feedback');
+            btns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                if (card.dataset.answered) return;
+                card.dataset.answered = 'true';
+                const isCorrect = btn.dataset.choice === q.answer;
+                if (isCorrect) {
+                  quizScore++;
+                  scoreEl.textContent = String(quizScore);
+                }
+                btns.forEach((b) => {
+                  b.disabled = true;
+                  b.style.opacity = '0.5';
+                });
+                btn.style.opacity = '1';
+
+                feedback.style.display = 'block';
+                if (isCorrect) {
+                  feedback.style.background = 'var(--original-light)';
+                  feedback.style.color = 'var(--original)';
+                  feedback.style.border = '1px solid var(--original-border)';
+                  feedback.innerHTML = `✓ Correct (${q.answer.toUpperCase()})! ${q.reason}`;
+                } else {
+                  feedback.style.background = 'var(--hook-light)';
+                  feedback.style.color = 'var(--hook)';
+                  feedback.style.border = '1px solid var(--hook-border)';
+                  feedback.innerHTML = `✗ Actually ${q.answer.toUpperCase()}. ${q.reason}`;
+                }
+              });
+            });
+
+            quizGrid.appendChild(card);
+          });
+        }
+
+        renderQuiz();
+        document.getElementById('btn-reset-quiz').addEventListener('click', renderQuiz);
+
+        /* --------------------------------------------------------------
+         * 7. TAB 5: 15-MARK CHECKLIST WITH LIVE PROGRESS BAR
+         * -------------------------------------------------------------- */
+        const checks = document.querySelectorAll('.exam-check');
+        const checkStatus = document.getElementById('checklist-status');
+        const checkFill = document.getElementById('checklist-progress-fill');
+
+        function updateChecklist() {
+          const checkedCount = Array.from(checks).filter((c) => c.checked).length;
+          const pct = Math.round((checkedCount / checks.length) * 100);
+          checkStatus.textContent = `${checkedCount} / ${checks.length} Checked (${pct}%)`;
+          checkFill.style.width = `${pct}%`;
+        }
+
+        checks.forEach((c) => c.addEventListener('change', updateChecklist));
+        document.getElementById('btn-reset-checklist').addEventListener('click', () => {
+          checks.forEach((c) => (c.checked = false));
+          updateChecklist();
+        });
+
+        /* --------------------------------------------------------------
+         * 8. TAB 6: TEACHER PLANNING GUIDES & JUMP BUTTON
+         * -------------------------------------------------------------- */
+        document.querySelectorAll('.guide-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const box = document.getElementById(btn.dataset.guide);
+            const arrow = btn.querySelector('.guide-arrow');
+            if (!box) return;
+            const isOpen = box.classList.toggle('open');
+            if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
+            if (isOpen) {
+              setTimeout(() => {
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }, 80);
+            }
+          });
+        });
+
+        document.getElementById('btn-jump-writing-sheet').addEventListener('click', () => goToModule(7));
+
+        /* --------------------------------------------------------------
+         * 8B. INDEPENDENT 30-MINUTE TIMERS & FULL SCREEN PROJECTOR MODE
+         * -------------------------------------------------------------- */
+        const DEFAULT_SECONDS = 30 * 60;
+        const timers = {
+          task1: { remaining: DEFAULT_SECONDS, total: DEFAULT_SECONDS, interval: null, label: 'New Task 1 · Article (IGCSE-ART-01)', badgeClass: 'badge badge-article' },
+          task2: { remaining: DEFAULT_SECONDS, total: DEFAULT_SECONDS, interval: null, label: 'New Task 2 · Essay (IGCSE-ESS-02)', badgeClass: 'badge badge-essay' }
+        };
+
+        // Subtle Web Audio beep when countdown hits 00:00
+        function playTimerBeep() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, ctx.currentTime);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.6);
+          } catch (audioErr) {
+            // Silently ignore if browser blocks autoplay audio
+          }
+        }
+
+        function formatTime(secs) {
+          const m = Math.floor(secs / 60);
+          const s = secs % 60;
+          return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function applyTimerVisuals(displayEl, progressEl, timesUpEl, timerObj) {
+          if (!displayEl || !progressEl || !timesUpEl) return;
+          displayEl.textContent = `⏱ ${formatTime(timerObj.remaining)}`;
+
+          const pct = timerObj.total > 0 ? Math.max(0, Math.min(100, (timerObj.remaining / timerObj.total) * 100)) : 0;
+          progressEl.style.width = `${pct}%`;
+
+          displayEl.classList.remove('timer-warn', 'timer-urgent');
+          progressEl.classList.remove('timer-warn', 'timer-urgent');
+
+          if (timerObj.remaining <= 60) {
+            displayEl.classList.add('timer-urgent');
+            progressEl.classList.add('timer-urgent');
+          } else if (timerObj.remaining <= 300) {
+            displayEl.classList.add('timer-warn');
+            progressEl.classList.add('timer-warn');
+          }
+
+          timesUpEl.classList.toggle('visible', timerObj.remaining === 0);
+        }
+
+        function renderTimer(taskId) {
+          const t = timers[taskId];
+          if (!t) return;
+          // Update card timer UI
+          applyTimerVisuals(
+            document.getElementById(`timer-display-${taskId}`),
+            document.getElementById(`timer-progress-${taskId}`),
+            document.getElementById(`timer-timesup-${taskId}`),
+            t
+          );
+          // Live-sync Full Screen overlay timer if this task is currently open in Full Screen
+          if (activeFullScreenTaskId === taskId) {
+            applyTimerVisuals(
+              document.getElementById('fs-timer-display'),
+              document.getElementById('fs-timer-progress'),
+              document.getElementById('fs-timer-timesup'),
+              t
+            );
+          }
+        }
+
+        function handleTimerAction(taskId, action) {
+          const t = timers[taskId];
+          if (!t) return;
+
+          if (action === 'start') {
+            if (t.interval || t.remaining === 0) return;
+            t.interval = setInterval(() => {
+              if (t.remaining > 0) {
+                t.remaining--;
+                renderTimer(taskId);
+                if (t.remaining === 0) {
+                  clearInterval(t.interval);
+                  t.interval = null;
+                  playTimerBeep();
+                  showToast("Time's up! Pens down.");
+                }
+              }
+            }, 1000);
+          } else if (action === 'pause') {
+            if (t.interval) {
+              clearInterval(t.interval);
+              t.interval = null;
+            }
+          } else if (action === 'reset') {
+            if (t.interval) {
+              clearInterval(t.interval);
+              t.interval = null;
+            }
+            t.remaining = DEFAULT_SECONDS;
+            t.total = DEFAULT_SECONDS;
+            renderTimer(taskId);
+          } else if (action === 'add5') {
+            t.remaining += 300;
+            if (t.remaining > t.total) t.total = t.remaining;
+            renderTimer(taskId);
+          } else if (action === 'sub5') {
+            t.remaining = Math.max(0, t.remaining - 300);
+            if (t.remaining === 0 && t.interval) {
+              clearInterval(t.interval);
+              t.interval = null;
+            }
+            renderTimer(taskId);
+          }
+        }
+
+        document.querySelectorAll('[data-timer-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            handleTimerAction(btn.dataset.timerId, btn.dataset.timerAction);
+          });
+        });
+
+        // Full Screen Overlay Controls
+        const fsOverlay = document.getElementById('task-fullscreen-overlay');
+        const fsContent = document.getElementById('fs-task-content');
+        const fsLabel = document.getElementById('fs-task-label');
+
+        function openTaskFullScreen(taskId) {
+          const sourceCard = document.getElementById(`task-card-body-${taskId}`);
+          const t = timers[taskId];
+          if (!sourceCard || !t) return;
+
+          activeFullScreenTaskId = taskId;
+          fsLabel.textContent = t.label;
+          fsLabel.className = t.badgeClass;
+
+          const clone = sourceCard.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.classList.remove('has-toolbar');
+          fsContent.innerHTML = '';
+          fsContent.appendChild(clone);
+
+          renderTimer(taskId);
+          fsOverlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+
+          try {
+            if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            }
+          } catch (fsErr) {
+            // Works cleanly with fixed overlay even in restricted iframes
+          }
+        }
+
+        function closeTaskFullScreen() {
+          activeFullScreenTaskId = null;
+          fsOverlay.classList.remove('open');
+          document.body.style.overflow = '';
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+              document.exitFullscreen().catch(() => {});
+            }
+          } catch (fsErr) {
+            // Safe fallback
+          }
+        }
+
+        document.querySelectorAll('[data-fs-task]').forEach((btn) => {
+          btn.addEventListener('click', () => openTaskFullScreen(btn.dataset.fsTask));
+        });
+
+        document.getElementById('btn-exit-fullscreen').addEventListener('click', closeTaskFullScreen);
+        document.getElementById('fs-timer-start').addEventListener('click', () => activeFullScreenTaskId && handleTimerAction(activeFullScreenTaskId, 'start'));
+        document.getElementById('fs-timer-pause').addEventListener('click', () => activeFullScreenTaskId && handleTimerAction(activeFullScreenTaskId, 'pause'));
+        document.getElementById('fs-timer-reset').addEventListener('click', () => activeFullScreenTaskId && handleTimerAction(activeFullScreenTaskId, 'reset'));
+        document.getElementById('fs-timer-sub5').addEventListener('click', () => activeFullScreenTaskId && handleTimerAction(activeFullScreenTaskId, 'sub5'));
+        document.getElementById('fs-timer-add5').addEventListener('click', () => activeFullScreenTaskId && handleTimerAction(activeFullScreenTaskId, 'add5'));
+
+        renderTimer('task1');
+        renderTimer('task2');
+
+        /* --------------------------------------------------------------
+         * 9. TAB 7: GENERATE 18 GENEROUS PEN LINES & CLEAR FORM
+         * -------------------------------------------------------------- */
+        const penLinesWrap = document.getElementById('pen-lines-wrap');
+        for (let i = 0; i < 18; i++) {
+          const line = document.createElement('div');
+          line.className = 'pen-line';
+          penLinesWrap.appendChild(line);
+        }
+
+        // Typing area: live word count
+        const sheetTA = document.getElementById('sheet-writing');
+        const sheetCount = document.getElementById('sheet-counter');
+        function updateSheetCount() {
+          const t = sheetTA.value.trim();
+          const n = t ? t.split(/\s+/).length : 0;
+          sheetCount.textContent = n + (n === 1 ? ' word' : ' words') + ' · aim for 120–160';
+          sheetCount.className = 'no-print word-counter' + (n >= 120 && n <= 160 ? ' ok' : (n > 0 ? ' warn' : ''));
+        }
+        sheetTA.addEventListener('input', updateSheetCount);
+        document.getElementById('btn-clear-sheet').addEventListener('click', () => setTimeout(updateSheetCount, 0));
+
+        document.getElementById('btn-clear-sheet').addEventListener('click', () => {
+          document.querySelectorAll('#student-writing-sheet .sheet-input').forEach((inp) => (inp.value = ''));
+          document.getElementById('chk-type-essay').checked = false;
+          document.getElementById('chk-type-article').checked = false;
+          showToast('Student Writing Sheet fields cleared.');
+        });
+
+        /* --------------------------------------------------------------
+         * 10. PRINT MODES (CLEAN A4 PRINT / SAVE AS PDF)
+         * -------------------------------------------------------------- */
+        function triggerPrintMode(modeClass) {
+          document.body.classList.remove('print-sheet-only', 'print-tasks-only', 'print-tasks-and-sheet');
+          document.body.classList.add(modeClass);
+
+          const cleanup = () => {
+            document.body.classList.remove('print-blank-lines');
+            document.body.classList.remove('print-sheet-only', 'print-tasks-only', 'print-tasks-and-sheet');
+            window.removeEventListener('afterprint', cleanup);
+          };
+          window.addEventListener('afterprint', cleanup);
+
+          document.body.classList.toggle('print-blank-lines', !document.getElementById('sheet-writing').value.trim());
+          window.print();
+          // Fallback cleanup in case browser doesn't fire afterprint
+          setTimeout(cleanup, 1500);
+        }
+
+        document.getElementById('btn-print-tasks-only').addEventListener('click', () => {
+          triggerPrintMode('print-tasks-only');
+        });
+        document.getElementById('btn-print-tasks-only-m7').addEventListener('click', () => {
+          triggerPrintMode('print-tasks-only');
+        });
+        document.getElementById('btn-print-sheet-only').addEventListener('click', () => {
+          triggerPrintMode('print-sheet-only');
+        });
+        document.getElementById('btn-print-tasks-and-sheet').addEventListener('click', () => {
+          triggerPrintMode('print-tasks-and-sheet');
+        });
+        document.getElementById('btn-print-tasks-and-sheet-m6').addEventListener('click', () => {
+          triggerPrintMode('print-tasks-and-sheet');
+        });
+
+      } catch (err) {
+        console.error('Toolkit initialization error:', err);
+      }
+    });
+  </script>
+<script>
+/* SCORM 1.2 tracking: lesson is "completed" once all 7 modules have been viewed. No score. */
+(function(){
+ var api=null;function find(w){var n=0;while(w&&!w.API&&w.parent&&w.parent!==w&&n<10){n++;w=w.parent}return w&&w.API?w.API:null}
+ try{api=find(window)||(window.opener?find(window.opener):null)}catch(e){}
+ function call(f,a,b){try{return api?(b===undefined?api[f](a):api[f](a,b)):''}catch(e){return ''}}
+ var started=new Date(),seen={},done=false;
+ call('LMSInitialize','');
+ var st=call('LMSGetValue','cmi.core.lesson_status');
+ if(st==='completed'||st==='passed')done=true;else if(!st||st==='not attempted')call('LMSSetValue','cmi.core.lesson_status','incomplete');
+ try{(call('LMSGetValue','cmi.suspend_data')||'').split(',').forEach(function(m){if(m)seen[m]=1})}catch(e){}
+ function hhmmss(ms){var s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s%=60;return [h,m,s].map(function(x){return x<10?'0'+x:x}).join(':')}
+ function check(){
+  var a=document.querySelector('.module-section.active');if(!a)return;
+  var m=a.id.replace('module-','');if(seen[m])return;seen[m]=1;
+  var keys=Object.keys(seen);call('LMSSetValue','cmi.suspend_data',keys.join(','));
+  if(!done&&keys.length>=7){done=true;call('LMSSetValue','cmi.core.lesson_status','completed')}
+  call('LMSCommit','')}
+ setInterval(check,700);check();
+ window.addEventListener('beforeunload',function(){call('LMSSetValue','cmi.core.session_time',hhmmss(new Date()-started));if(!done)call('LMSSetValue','cmi.core.exit','suspend');call('LMSCommit','');call('LMSFinish','')});
+})();
+</script>
+</body>
+</html>
